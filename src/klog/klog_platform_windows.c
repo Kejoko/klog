@@ -102,7 +102,10 @@ void klog_platform_sleep_usec(
 const char* klog_platform_get_basename(
     const char* const s_filepath
 ) {
-    return s_filepath;
+    /* @todo Check for normal '/' character??? */
+    const char* last_separator = strrchr(s_filepath, '\\');
+    const char* filename = last_separator + 1; /* The next character after the separator */
+    return filename;
 }
 
 timepoint_t klog_platform_get_current_timepoint(

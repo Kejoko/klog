@@ -7,11 +7,14 @@
  * @details The filename is formatted like <prefix>_YYYYMMDD_HHMMSS_SSSS.log
  */
 
+#include <stdio.h>
+
 #include "klog/klog.h"
 
 int main(
     void
 ) {
+    printf("Hello world\n");
     KlogFormatInfo format_info = { 6, 100, 0, false, false };
     KlogFileInfo   file_info   = {
         KLOG_LEVEL_INFO,     /* The maximum verbosity of logs accepted by the file */
@@ -26,5 +29,6 @@ int main(
 
     klog_deinitialize();
 
+    printf("done.\n");
     return 0;
 }

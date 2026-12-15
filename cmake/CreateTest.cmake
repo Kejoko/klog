@@ -62,6 +62,7 @@ function(create_test main_file runtime_output_directory)
             continue()
         endif ()
         list(APPEND link_libraries ${argument})
+        message(STATUS "${main_file} linking ${argument}")
     endforeach ()
 
     target_link_libraries(${test_name} PRIVATE ${link_libraries})

@@ -4,7 +4,11 @@
  *      timestamp, thread id).
  */
 
+#if defined(__unix__) || defined(__linux__) || defined(__APPLE__)
 #include <unistd.h> /* for sleep */
+#else
+/* @todo Windows sleep include */
+#endif
 
 #include "klog/klog.h"
 
@@ -27,7 +31,11 @@ int main(
     klog_info(p_handle, "and how there is much more information in the prefix :)");
     klog_info(p_handle, "The first value is the thread id");
     klog_info(p_handle, "The second value is the timestamp of the log statement");
+#if defined(__unix__) || defined(__linux__) || defined(__APPLE__)
     sleep(1);
+#else
+    /* @todo Windows sleep */
+#endif
     klog_info(p_handle, "  notice the difference in timestamps between this log statement and the last!");
     klog_info(p_handle, "The value after the log level is the source location filename and line of the current log statement");
     klog_info(p_handle, "  notice the increase in line numbers for each log statement");

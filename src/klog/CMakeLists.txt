@@ -6,6 +6,7 @@ add_library(
     klog SHARED
     ${KLOG_INCLUDE_DIR}/klog/klog.h
     klog.c
+    klog_api.h
     klog_state.h
     klog_state.c
     klog_async.h
@@ -57,4 +58,34 @@ if (KLOG_BUILD_TESTS)
     create_functional_test(ft/ft-klog_fail_level.c klog EXPECT_FAILURE IGNORE_MEMORY)
 
     create_profiling_test(pt/pt-klog_sync_vs_async.c klog)
+endif ()
+
+# If on windows, we need to symlink the dll to each of our binary executable
+# directories, because windows needs the dll in the same dir as the exe.
+# This is gross but the only way around this is to modify the system's path
+# and that doesn't seem like a good solution.
+# This should probably go in the test creation function, such that every
+# library which is specified for linking, has its path determined, and then
+# the actual library file is copied to the correct location.
+if (WIN32)
+    add_custom_command(
+        TARGET klog
+        POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/klog.dll ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/example
+    )
+    add_custom_command(
+        TARGET klog
+        POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/klog.dll ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/ft
+    )
+    add_custom_command(
+        TARGET klog
+        POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/klog.dll ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/pt
+    )
+    add_custom_command(
+        TARGET klog
+        POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/klog.dll ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/ut
+    )
 endif ()

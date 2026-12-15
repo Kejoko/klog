@@ -1,5 +1,5 @@
 # =========================================================================== #
-# Klog                                                                      #
+# Klog                                                                        #
 # =========================================================================== #
 
 set(PROJECT_NAME "Klog")
@@ -21,15 +21,38 @@ include(CreateTest)
 # Project config                                                              #
 # =========================================================================== #
 
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
+# The .dll is going to the CMAKE_RUNTIME_OUTPUT_DIRECTORY and we for some reason
+# cannot find it when linking our unit test and example executables
+# Perhaps the real issue is that we are not setting the dll import correctly
+# for the consumers???
+if (WIN32)
+    # We use a generator expression here "$<0:>" so the multi config generators
+    # don't auto append Debug or Release or whatever the build type is to the
+    # end of the path that we are specifying.
+    set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin$<0:>")
+    set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib$<0:>")
+    set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib$<0:>")
+else ()
+    set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+    set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
+    set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
+endif ()
+message(STATUS "CMAKE_RUNTIME_OUTPUT_DIRECTORY set to ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")
+message(STATUS "CMAKE_LIBRARY_OUTPUT_DIRECTORY set to ${CMAKE_LIBRARY_OUTPUT_DIRECTORY}")
+message(STATUS "CMAKE_ARCHIVE_OUTPUT_DIRECTORY set to ${CMAKE_ARCHIVE_OUTPUT_DIRECTORY}")
 
 if (EXISTS "${CMAKE_BINARY_DIR}/compile_commands.json")
     message(STATUS "Creating compile_commands.json link in project root directory")
     file(CREATE_LINK "${CMAKE_BINARY_DIR}/compile_commands.json" "${PROJECT_SOURCE_DIR}/compile_commands.json")
 else ()
     message(STATUS "CMake binary directory does not contain compile_commands.json file. This is probably the first time running cmake")
+endif ()
+
+# Export all symbols on windows
+# @todo Conditionally build shared library (shared by default, allow user to specify static)
+if (WIN32)
+    set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
+    message(STATUS "Windows setting CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS to ON")
 endif ()
 
 # =========================================================================== #

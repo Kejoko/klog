@@ -12,12 +12,13 @@
 #include <stdio.h>
 
 #include "klog/klog.h"
+#include "./klog_api.h"
 #include "./klog_platform.h"
 
 /**
  * @brief This represents the initial configuraton as set by the user
  */
-extern struct KlogConfig {
+extern KLOG_API struct KlogConfig {
     KlogFormatInfo  format;
     KlogAsyncInfo   async;
     KlogConsoleInfo console;
@@ -28,7 +29,7 @@ extern struct KlogConfig {
 /**
  * @brief This represents the actual state of klog
  */
-extern struct KlogState {
+extern KLOG_API struct KlogState {
     uint32_t number_loggers_max;
     uint32_t number_loggers_created;
 
