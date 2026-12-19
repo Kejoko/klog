@@ -43,6 +43,8 @@ endfunction()
 
 function(create_test main_file runtime_output_directory)
     setup_test_script_copy()
+    message(STATUS "making dir ${runtime_output_directory}")
+    file(MAKE_DIRECTORY "${runtime_output_directory}")
     get_filename_component(test_name ${main_file} NAME_WE)
     add_executable(${test_name} ${main_file})
 
@@ -67,7 +69,12 @@ function(create_test main_file runtime_output_directory)
 
     target_link_libraries(${test_name} PRIVATE ${link_libraries})
 
+    message(STATUS "setting runtime output directory for ${test_name} to ${runtime_output_directory}")
     set_target_properties(${test_name} PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${runtime_output_directory})
+    foreach(CONFIG_TYPE ${CMAKE_CONFIGURATION_TYPES})
+        string(TOUPPER ${CONFIG_TYPE} CONFIG_TYPE_UPPER)
+        set_target_properties(${test_name} PROPERTIES RUNTIME_OUTPUT_DIRECTORY_${CONFIG_TYPE_UPPER} ${runtime_output_directory})
+    endforeach()
 
     add_test(NAME ${test_name} COMMAND ${test_name} WORKING_DIRECTORY ${CMAKE_BINARY_DIR})
 
@@ -101,7 +108,7 @@ endfunction()
 # --------------------------------------------------------------------------- #
 
 function(create_functional_test main_file)
-    create_test(${main_file} ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/ft ${ARGN})
+    create_test(${main_file} "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/ft" ${ARGN})
 endfunction()
 
 # --------------------------------------------------------------------------- #
@@ -109,5 +116,5 @@ endfunction()
 # --------------------------------------------------------------------------- #
 
 function(create_profiling_test main_file)
-    create_test(${main_file} ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/pt ${ARGN})
+    create_test(${main_file} "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/pt" ${ARGN})
 endfunction()

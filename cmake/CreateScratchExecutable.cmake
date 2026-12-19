@@ -3,6 +3,9 @@
 # =========================================================================== #
 
 function(create_scratch_executable main_file)
+    set(scratch_executable_runtime_output_directory "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/example")
+    file(MAKE_DIRECTORY ${scratch_executable_runtime_output_directory})
+
     get_filename_component(executable_name ${main_file} NAME_WE)
     add_executable(${executable_name} ${main_file})
 
@@ -16,5 +19,9 @@ function(create_scratch_executable main_file)
     target_link_libraries(${executable_name} PRIVATE ${link_libraries})
 
     set_target_properties(${executable_name} PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/scratch)
+    foreach(CONFIG_TYPE ${CMAKE_CONFIGURATION_TYPES})
+        string(TOUPPER ${CONFIG_TYPE} CONFIG_TYPE_UPPER)
+        set_target_properties(${executable_name} PROPERTIES RUNTIME_OUTPUT_DIRECTORY_${CONFIG_TYPE_UPPER} ${example_executable_runtime_output_directory})
+    endforeach()
 endfunction()
 
