@@ -194,25 +194,31 @@ KlogString klog_format_message_prefix(
         exit(KLOG_EXIT_CODE);
     }
 
+    /* We add 1 to the current_segment_size given to snprintf for the null char */
     size_t write_offset = 0;
     if (p_thread_id) {
-        sprintf(&(s_prefix[write_offset]), "%.7d ", *p_thread_id);
-        write_offset = write_offset + 8;
+        const size_t current_segment_size = 8;
+        snprintf(&(s_prefix[write_offset]), current_segment_size + 1, "%.7d ", *p_thread_id);
+        write_offset = write_offset + current_segment_size;
     }
     if (p_time && p_time->length) {
-        sprintf(&(s_prefix[write_offset]), "%.*s ", (int32_t)p_time->length, p_time->s);
-        write_offset = write_offset + p_time->length + 1;
+        const size_t current_segment_size = p_time->length + 1;
+        snprintf(&(s_prefix[write_offset]), current_segment_size + 1, "%.*s ", (int32_t)p_time->length, p_time->s);
+        write_offset = write_offset + current_segment_size;
     }
     if (p_name && p_name->length) {
-        sprintf(&(s_prefix[write_offset]), "[%.*s] ", (int32_t)p_name->length, p_name->s);
-        write_offset = write_offset + p_name->length + 3;
+        const size_t current_segment_size = p_name->length + 3;
+        snprintf(&(s_prefix[write_offset]), current_segment_size + 1, "[%.*s] ", (int32_t)p_name->length, p_name->s);
+        write_offset = write_offset + current_segment_size;
     }
     if (p_level && p_level->length) {
-        sprintf(&(s_prefix[write_offset]), "[%.*s] ", (int32_t)p_level->length, p_level->s);
+        const size_t current_segment_size = p_level->length + 3;
+        snprintf(&(s_prefix[write_offset]), current_segment_size + 1, "[%.*s] ", (int32_t)p_level->length, p_level->s);
         write_offset = write_offset + p_level->length + 3;
     }
     if (p_source_location && p_source_location->length) {
-        sprintf(&(s_prefix[write_offset]), "[%.*s] ", (int32_t)p_source_location->length, p_source_location->s);
+        const size_t current_segment_size = p_source_location->length + 3;
+        snprintf(&(s_prefix[write_offset]), current_segment_size + 1, "[%.*s] ", (int32_t)p_source_location->length, p_source_location->s);
         write_offset = write_offset + p_source_location->length + 3;
     }
 
