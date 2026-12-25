@@ -26,7 +26,7 @@ void* malloc_wrapper(
 ) {
     void* result = malloc(size);
 
-    printf("Allocation index %d - size %ld bytes - result %p\n", g_alloc_counter, size, result);
+    printf("Allocation index %d - size %zu bytes - result %p\n", g_alloc_counter, size, result);
 
     g_alloc_counter += 1;
 

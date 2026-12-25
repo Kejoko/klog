@@ -14,15 +14,15 @@ int remove_whitespace(
     void
 ) {
     printf("Creating inputs\n");
-    const char*    s_input = "a b\tc\nd\be\rf  g\n\t\t h";
-    const uint32_t length  = strlen(s_input);
+    const char*  s_input = "a b\tc\nd\be\rf  g\n\t\t h";
+    const size_t length  = strlen(s_input);
 
     /* Length / size calculations                   */
     /* 00 +                  0123456789             */
     /* 10 +                            0123456789   */
     const char* s_expected = "a_b_c_d_e_f__g____h";
 
-    printf("Mallocing output buffer for %d bytes, and memsetting to spaces\n", length);
+    printf("Mallocing output buffer for %zu bytes, and memsetting to spaces\n", length);
     char* s_actual = malloc(length);
     memset(s_actual, ' ', length);
 
@@ -37,14 +37,14 @@ int remove_whitespace(
         printf("Result is %d - which is bad?\n", result);
 
         uint32_t mismatch_count = 0;
-        for (uint32_t i = 0; i < length; ++i) {
-            printf("Checking chars at index: %d\n", i);
+        for (size_t i = 0; i < length; ++i) {
+            printf("Checking chars at index: %zu\n", i);
             if (s_actual[i] == s_expected[i]) {
                 continue;
             }
 
             mismatch_count = mismatch_count + 1;
-            printf("%d: actual '%c' != expected '%c'\n", i, s_actual[i], s_expected[i]);
+            printf("%zu: actual '%c' != expected '%c'\n", i, s_actual[i], s_expected[i]);
         }
         printf("Total number of mismatching characters: %d\n", mismatch_count);
 
@@ -54,7 +54,7 @@ int remove_whitespace(
         }
 
         printf("Strcmp result: %d\n",                    result);
-        printf("Actual   formatted logger name: %*.s\n", length, s_actual);
+        printf("Actual   formatted logger name: %*.s\n", (int32_t)length, s_actual);
         printf("Expected formatted logger_name: %s\n",   s_expected);
     }
     printf("All good!\n");
@@ -67,8 +67,8 @@ int remove_whitespace(
 int extra_length(
     void
 ) {
-    const char*    s_input = "a b";
-    const uint32_t length  = 6;
+    const char*  s_input = "a b";
+    const size_t length  = 6;
 
     const char* s_expected = "a_b   ";
 
@@ -96,7 +96,7 @@ int extra_length(
         }
 
         printf("Strcmp result: %d\n",                    result);
-        printf("Actual   formatted logger name: %*.s\n", length, s_actual); /* Not null terminated so we need to specify length manually */
+        printf("Actual   formatted logger name: %*.s\n", (int32_t)length, s_actual); /* Not null terminated so we need to specify length manually */
         printf("Expected formatted logger_name: %s\n",   s_expected);
     }
 

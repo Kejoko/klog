@@ -20,7 +20,7 @@
  */
 bool klog_initialize_are_parameters_valid(
     const bool             klog_is_initialized,
-    const uint32_t         logger_count_max,
+    const size_t           logger_count_max,
     const KlogFormatInfo   klog_format_info,
     const KlogAsyncInfo*   p_klog_async_info,
     const KlogConsoleInfo* p_klog_console_info,
@@ -46,7 +46,7 @@ bool klog_initialize_are_parameters_valid(
  */
 char* klog_initialize_buffer(
     const uint32_t number_elements,
-    const uint32_t element_length_max,
+    const size_t element_length_max,
     const char     fill_char,
     const bool     null_terminate,
     void* (* const alloc_cb)(

@@ -186,7 +186,7 @@ void klog_deinitialize(
  */
 const KlogLoggerHandle* klog_logger_create(
     const char* s_name,
-    uint32_t    name_length
+    size_t      name_length
 );
 
 /**

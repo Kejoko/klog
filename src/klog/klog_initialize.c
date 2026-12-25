@@ -12,7 +12,7 @@
 
 bool klog_initialize_are_parameters_valid(
     const bool                   klog_is_initialized,
-    const uint32_t               logger_count_max,
+    const size_t                 logger_count_max,
     const KlogFormatInfo         klog_format_info,
     const KlogAsyncInfo* const   p_klog_async_info,
     const KlogConsoleInfo* const p_klog_console_info,
@@ -72,12 +72,12 @@ bool klog_initialize_are_parameters_valid(
             return false;
         }
 
-        const uint32_t filename_length = strlen(p_klog_file_info->s_filename_prefix);
+        const size_t filename_length = strlen(p_klog_file_info->s_filename_prefix);
         if (filename_length == 0) {
             kdprintf("Trying to initialize klog with file info, but the filename prefix has a length of 0\n");
             return false;
         }
-        for (uint32_t idx_char = 0; idx_char < filename_length; ++idx_char) {
+        for (size_t idx_char = 0; idx_char < filename_length; ++idx_char) {
             const char current_char    = p_klog_file_info->s_filename_prefix[idx_char];
             const bool char_is_invalid =
                 /* A bunch of invalid non-character characters (bell, backspace, etc) */
@@ -126,20 +126,20 @@ bool klog_initialize_are_parameters_valid(
 
 char* klog_initialize_buffer(
     const uint32_t number_elements,
-    const uint32_t element_length_max,
+    const size_t element_length_max,
     const char     fill_char,
     const bool     null_terminate,
     void* (* const alloc_cb)(
         size_t size
     )
 ) {
-    const uint32_t element_length_max_real = null_terminate ? element_length_max + 1 : element_length_max;
-    const uint32_t total_size              = number_elements * element_length_max_real;
-    char* const    b_buffer                = alloc_cb(total_size);
+    const size_t element_length_max_real = null_terminate ? element_length_max + 1 : element_length_max;
+    const size_t total_size              = number_elements * element_length_max_real;
+    char* const    b_buffer              = alloc_cb(total_size);
     memset(b_buffer, fill_char, total_size);
     if (null_terminate) {
-        for (uint32_t i = 0; i < number_elements; ++i) {
-            const uint32_t end_index = (i * element_length_max_real) + (element_length_max_real - 1);
+        for (size_t i = 0; i < number_elements; ++i) {
+            const size_t end_index = (i * element_length_max_real) + (element_length_max_real - 1);
             b_buffer[end_index]      = '\0';
         }
     }

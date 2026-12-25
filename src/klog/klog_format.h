@@ -15,7 +15,7 @@
  *      without having to introduce a second parameter in many places.
  */
 typedef struct {
-    uint32_t          length;
+    size_t            length;
     const char* const s;
 } KlogString;
 
@@ -59,7 +59,7 @@ char* klog_format_filename(
  * @returns An unsinged integer representing the number of characters that the prefix
  *      will be, including the null terminating character.
  */
-uint32_t klog_format_prefix_length_get(
+size_t klog_format_prefix_length_get(
     const bool     use_thread_id,
     const bool     use_timestamp,
     const uint32_t logger_name_length_max,
@@ -88,10 +88,10 @@ uint32_t klog_format_prefix_length_get(
  *      null terminated.
  */
 void klog_format_logger_name(
-    const char*    s_name,
-    const uint32_t name_unformatted_length,
-    char*          b_output,
-    const uint32_t max_length
+    const char*  s_name,
+    const size_t name_unformatted_length,
+    char*        b_output,
+    const size_t max_length
 );
 
 /**
@@ -150,11 +150,11 @@ KlogString klog_format_message_prefix(
  * @param args        The arguments to format.
  * @returns The length of the formatted message, including the null terminating character.
  */
-uint32_t klog_format_input_message(
-    char*          b_output,
-    const uint32_t size_output,
-    const char*    s_format,
-    va_list        args
+size_t klog_format_input_message(
+    char*        b_output,
+    const size_t size_output,
+    const char*  s_format,
+    va_list      args
 );
 
 /**

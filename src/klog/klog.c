@@ -398,7 +398,7 @@ void klog_deinitialize(
 
 const KlogLoggerHandle* klog_logger_create(
     const char* const s_logger_name,
-    const uint32_t    name_length
+    const size_t    name_length
 ) {
 #ifdef KLOG_OFF
     (void)logger_name;
@@ -553,7 +553,7 @@ void klog_log(
 
     klog_platform_mutex_lock(g_klog_state.p_mutex_producer);
     /* Update the producer's index into our ring buffer */
-    const uint32_t message_element_producer_idx = g_klog_state.message_element_producer_idx;
+    const size_t message_element_producer_idx = g_klog_state.message_element_producer_idx;
     g_klog_state.message_element_producer_idx   = g_klog_state.message_element_producer_idx + 1;
     if (g_klog_state.message_element_producer_idx >= g_klog_state.message_element_count) {
         g_klog_state.message_element_producer_idx = 0;
@@ -615,7 +615,7 @@ void klog_log(
     memset(s_message_formatted, 0, g_klog_state.message_formatted_max_size);
     va_list p_args;
     va_start(p_args, s_format);
-    const uint32_t actual_message_length = klog_format_input_message(
+    const size_t actual_message_length = klog_format_input_message(
         s_message_formatted,
         g_klog_state.message_formatted_max_size,
         s_format,

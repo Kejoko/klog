@@ -38,8 +38,8 @@ char* klog_format_filename(
     /* Extra chars                  : 00+     123456789                 */
     /*                                10+              0123456789       */
     /*                                20+                        012345 */
-    const uint32_t prefix_length        = strlen(s_sanitized_prefix) + 1; /* +1 for null terminator */
-    const uint32_t full_filename_length = prefix_length + 25 + 1;         /* +1 for null terminator */
+    const size_t prefix_length        = strlen(s_sanitized_prefix) + 1; /* +1 for null terminator */
+    const size_t full_filename_length = prefix_length + 25 + 1;         /* +1 for null terminator */
     char* const    full_filename        = alloc_cb(full_filename_length);
     sprintf(
         full_filename,
@@ -64,14 +64,14 @@ char* klog_format_filename(
     return full_filename;
 }
 
-uint32_t klog_format_prefix_length_get(
+size_t klog_format_prefix_length_get(
     const bool     use_thread_id,
     const bool     use_timestamp,
     const uint32_t logger_name_length_max,
     const bool     use_color,
     const uint32_t source_length_max
 ) {
-    uint32_t total = 0;
+    size_t total = 0;
 
     if (use_thread_id) {
         total += 7 + 1; /* 7 digit id + space */
@@ -95,9 +95,9 @@ uint32_t klog_format_prefix_length_get(
 
 void klog_format_logger_name(
     const char* const s_name,
-    const uint32_t    name_unformatted_length,
+    const size_t      name_unformatted_length,
     char*             b_output,
-    const uint32_t    max_length
+    const size_t      max_length
 ) {
     if (s_name == NULL) {
         kdprintf("Trying to format logger name, but the provided name is NULL\n");
@@ -116,9 +116,9 @@ void klog_format_logger_name(
 
     memset(b_output, ' ', max_length);
 
-    const uint32_t length_actual = max_length < name_unformatted_length ? max_length : name_unformatted_length;
+    const size_t length_actual = max_length < name_unformatted_length ? max_length : name_unformatted_length;
 
-    for (uint32_t i_char = 0; i_char < length_actual; ++i_char) {
+    for (size_t i_char = 0; i_char < length_actual; ++i_char) {
         char       curr_char     = s_name[i_char];
         const bool is_whitespace = (curr_char == '\n')
             || (curr_char == '\t')
@@ -142,8 +142,8 @@ const char* klog_format_file_name_prefix(
 ) {
     /* @todo kjk 2026/02/12 Should we be doing anything to sanitize filepaths for windows vs linux? Convert "/" to "\\" and vice versa?? */
 
-    const uint32_t length   = strlen(s_name);
-    char*          b_output = alloc_cb(length + 1);
+    const size_t length   = strlen(s_name);
+    char*        b_output = alloc_cb(length + 1);
     memset(b_output, 0, length + 1);
 
     klog_format_logger_name(s_name, length, b_output, length);
@@ -171,7 +171,7 @@ KlogString klog_format_message_prefix(
     /* @todo should we use our prefix_length_get function here? */
     /* @todo should we memset to 0 at the front here instead of the end of klog_log? */
 
-    uint32_t size_total = 1;
+    size_t size_total = 1;
     if (p_thread_id) {
         size_total = size_total + 8;
     }
@@ -193,25 +193,25 @@ KlogString klog_format_message_prefix(
         exit(KLOG_EXIT_CODE);
     }
 
-    uint32_t write_offset = 0;
+    size_t write_offset = 0;
     if (p_thread_id) {
         sprintf(&(s_prefix[write_offset]), "%.7d ", *p_thread_id);
         write_offset = write_offset + 8;
     }
     if (p_time && p_time->length) {
-        sprintf(&(s_prefix[write_offset]), "%.*s ", p_time->length, p_time->s);
+        sprintf(&(s_prefix[write_offset]), "%.*s ", (int32_t)p_time->length, p_time->s);
         write_offset = write_offset + p_time->length + 1;
     }
     if (p_name && p_name->length) {
-        sprintf(&(s_prefix[write_offset]), "[%.*s] ", p_name->length, p_name->s);
+        sprintf(&(s_prefix[write_offset]), "[%.*s] ", (int32_t)p_name->length, p_name->s);
         write_offset = write_offset + p_name->length + 3;
     }
     if (p_level && p_level->length) {
-        sprintf(&(s_prefix[write_offset]), "[%.*s] ", p_level->length, p_level->s);
+        sprintf(&(s_prefix[write_offset]), "[%.*s] ", (int32_t)p_level->length, p_level->s);
         write_offset = write_offset + p_level->length + 3;
     }
     if (p_source_location && p_source_location->length) {
-        sprintf(&(s_prefix[write_offset]), "[%.*s] ", p_source_location->length, p_source_location->s);
+        sprintf(&(s_prefix[write_offset]), "[%.*s] ", (int32_t)p_source_location->length, p_source_location->s);
         write_offset = write_offset + p_source_location->length + 3;
     }
 
@@ -221,9 +221,9 @@ KlogString klog_format_message_prefix(
     return (KlogString) { size_total, s_prefix };
 }
 
-uint32_t klog_format_input_message(
+size_t klog_format_input_message(
     char* const       b_output,
-    const uint32_t    size_output,
+    const size_t      size_output,
     const char* const s_format,
     va_list           p_args
 ) {
@@ -235,8 +235,8 @@ uint32_t klog_format_input_message(
     va_list p_args_copy;
     va_copy(p_args_copy, p_args);
 
-    const int32_t  desired_length   = vsnprintf(b_output, size_output, s_format, p_args_copy) + 1;
-    const uint32_t resulting_length = (uint32_t)desired_length < size_output ? (uint32_t)desired_length : size_output;
+    const int32_t desired_length   = vsnprintf(b_output, size_output, s_format, p_args_copy) + 1;
+    const size_t  resulting_length = (size_t)desired_length < size_output ? (size_t)desired_length : size_output;
 
     va_end(p_args_copy);
 
@@ -292,9 +292,9 @@ KlogString klog_format_source_location(
     memset(s_source_location, ' ', size_total);
 
     const char* const s_filename             = klog_platform_get_basename(s_filepath);
-    const uint32_t    filename_size_original = strlen(s_filename);
+    const size_t      filename_size_original = strlen(s_filename);
 
-    const uint32_t filename_size_copy = filename_size_max < filename_size_original ? filename_size_max : filename_size_original;
+    const size_t filename_size_copy = filename_size_max < filename_size_original ? filename_size_max : filename_size_original;
     memcpy(s_source_location, s_filename, filename_size_copy);
 
     /* Format the remainder after the filename has been populated */

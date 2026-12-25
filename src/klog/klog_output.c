@@ -11,7 +11,7 @@
 #include "./klog_platform.h"
 
 void klog_output(
-    const uint32_t         actual_message_length,
+    const size_t           actual_message_length,
     const char* const      s_message_formatted,
     const KlogString       packed_prefix_console,
     const KlogString       packed_prefix_file,
@@ -22,10 +22,10 @@ void klog_output(
     klog_platform_mutex_t* p_mutex_console,
     klog_platform_mutex_t* p_mutex_file
 ) {
-    uint32_t i_starting_character = 0;
+    size_t i_starting_character = 0;
     while (i_starting_character <= actual_message_length) {
         const char* const p_newline         = strchr(s_message_formatted + i_starting_character, '\n');
-        const uint32_t    submessage_length = p_newline
+        const size_t      submessage_length = p_newline
             ? p_newline - (s_message_formatted + i_starting_character)
             : actual_message_length;
 
@@ -50,10 +50,10 @@ void klog_output_console(
     const KlogString* const p_message
 ) {
     if (p_prefix) {
-        printf("%.*s", p_prefix->length, p_prefix->s);
+        printf("%.*s", (int32_t)p_prefix->length, p_prefix->s);
     }
     if (p_message) {
-        printf("%.*s", p_message->length, p_message->s);
+        printf("%.*s", (int32_t)p_message->length, p_message->s);
     }
     printf("\n");
 }
@@ -64,10 +64,10 @@ void klog_output_file(
     const KlogString* const p_message
 ) {
     if (p_prefix) {
-        fprintf(p_file, "%.*s", p_prefix->length, p_prefix->s);
+        fprintf(p_file, "%.*s", (int32_t)p_prefix->length, p_prefix->s);
     }
     if (p_message) {
-        fprintf(p_file, "%.*s", p_message->length, p_message->s);
+        fprintf(p_file, "%.*s", (int32_t)p_message->length, p_message->s);
     }
     fprintf(p_file, "\n");
 }

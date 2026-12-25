@@ -19,9 +19,9 @@ int length_0(
     const char* s = "[hello] [fatal] ";
     /*  00+          123456789          */
     /*  10+                   0123456   */
-    const uint32_t expected = strlen(s) + 1;
+    const size_t expected = strlen(s) + 1;
 
-    const uint32_t actual = klog_format_prefix_length_get(false, false, 5, false, 0);
+    const size_t actual = klog_format_prefix_length_get(false, false, 5, false, 0);
 
     if (actual != expected) {
         printf("Prefix length for \"%s\" should be %d, got %d\n", s, expected, actual);
@@ -38,9 +38,9 @@ int length_color(
     /*  00+          123456789                              */
     /*  10+                   012345    6789                */
     /*  20+                                 01234    5678   */
-    const uint32_t expected = strlen(s) + 1;
+    const size_t expected = strlen(s) + 1;
 
-    const uint32_t actual = klog_format_prefix_length_get(false, false, 10, true, 0);
+    const size_t actual = klog_format_prefix_length_get(false, false, 10, true, 0);
 
     if (actual != expected) {
         printf("Prefix length for \"%s\" should be %d, got %d\n", s, expected, actual);
@@ -53,10 +53,10 @@ int length_color(
 int length_source_location(
     void
 ) {
-    const char*    s        = "[hel] [\x1b[33mWARN \x1b[0m] [aaaaBBBBccccDDDD:9999] ";
-    const uint32_t expected = strlen(s) + 1;
+    const char*  s        = "[hel] [\x1b[33mWARN \x1b[0m] [aaaaBBBBccccDDDD:9999] ";
+    const size_t expected = strlen(s) + 1;
 
-    const uint32_t actual = klog_format_prefix_length_get(false, false, 3, true, 16);
+    const size_t actual = klog_format_prefix_length_get(false, false, 3, true, 16);
 
     if (actual != expected) {
         printf("Prefix length for \"%s\" should be %d, got %d\n", s, expected, actual);
@@ -69,10 +69,10 @@ int length_source_location(
 int length_timestamp(
     void
 ) {
-    const char*    s        = "ddd:hh:mm:ss:uuuuuu [123456789] [debug] [aaaabbbb:9999] ";
-    const uint32_t expected = strlen(s) + 1;
+    const char*  s        = "ddd:hh:mm:ss:uuuuuu [123456789] [debug] [aaaabbbb:9999] ";
+    const size_t expected = strlen(s) + 1;
 
-    const uint32_t actual = klog_format_prefix_length_get(false, true, 9, false, 8);
+    const size_t actual = klog_format_prefix_length_get(false, true, 9, false, 8);
 
     if (actual != expected) {
         printf("prefix length for \"%s\" should be %d, got %d\n", s, expected, actual);
@@ -85,10 +85,10 @@ int length_timestamp(
 int length_thread_id(
     void
 ) {
-    const char*    s        = "1234567 ddd:hh:mm:ss:uuuuuu [123456789] [warn ] ";
-    const uint32_t expected = strlen(s) + 1;
+    const char*  s        = "1234567 ddd:hh:mm:ss:uuuuuu [123456789] [warn ] ";
+    const size_t expected = strlen(s) + 1;
 
-    const uint32_t actual = klog_format_prefix_length_get(true, true, 9, false, 0);
+    const size_t actual = klog_format_prefix_length_get(true, true, 9, false, 0);
 
     if (actual != expected) {
         printf("prefix length for \"%s\" should be %d, got %d\n", s, expected, actual);
@@ -101,10 +101,10 @@ int length_thread_id(
 int length_all(
     void
 ) {
-    const char*    s        = "1234567 ddd:hh:mm:ss:uuuuuu [logger] [\x1b[31mERROR\x1b[0m] [12345  :   1] ";
-    const uint32_t expected = strlen(s) + 1;
+    const char*  s        = "1234567 ddd:hh:mm:ss:uuuuuu [logger] [\x1b[31mERROR\x1b[0m] [12345  :   1] ";
+    const size_t expected = strlen(s) + 1;
 
-    const uint32_t actual = klog_format_prefix_length_get(true, true, 6, true, 7);
+    const size_t actual = klog_format_prefix_length_get(true, true, 6, true, 7);
 
     if (actual != expected) {
         printf("prefix length for \"%s\" should be %d, got %d\n", s, expected, actual);
@@ -179,7 +179,7 @@ int just_thread_id(
 
     if (result.length != length_expected) {
         printf(
-            "Resulting KlogString's length is %d but should be %d when only the thread id is provided\n",
+            "Resulting KlogString's length is %zu but should be %d when only the thread id is provided\n",
             result.length,
             length_expected
         );

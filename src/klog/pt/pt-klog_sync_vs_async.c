@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include <inttypes.h>
 
 #include "klog/klog.h"
 #include "../klog_platform.h"
@@ -60,11 +61,11 @@ void run(
     /* For some reason we have a negative duraiton ... why??? */
     printf("  - For some reason we have a negative duration\n");
     printf("  - start point: %f\n", start_seconds);
-    printf("    - seconds: %d\n",   start.second_j2k);
+    printf("    - seconds: %" PRIu64 "\n",   start.second_j2k);
     printf("    - micros : %d\n",   start.microsecond);
     printf("    - usec 2 : %f\n",   ((double)start.microsecond / 1000000.0));
     printf("  - end   point: %f\n", end_seconds);
-    printf("    - seconds: %d\n",   end.second_j2k);
+    printf("    - seconds: %" PRIu64 "\n",   end.second_j2k);
     printf("    - micros : %d\n",   end.microsecond);
     printf("    - usec 2 : %f\n",   ((double)end.microsecond / 1000000.0));
     if (g_klog_state.s_filename == NULL) {

@@ -34,7 +34,7 @@
  *      don't try to write to the console at the same time, clobbering messages.
  */
 void klog_output(
-    uint32_t               actual_message_length,
+    size_t                 actual_message_length,
     const char*            s_message_formatted,
     KlogString             packed_prefix_console,
     KlogString             packed_prefix_file,

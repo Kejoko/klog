@@ -41,27 +41,27 @@ extern KLOG_API struct KlogState {
     char* b_level_strings_colored;
 
     uint32_t message_unconsumed_count;
-    uint32_t message_element_producer_idx;
-    uint32_t message_element_consumer_idx;
+    size_t   message_element_producer_idx;
+    size_t   message_element_consumer_idx;
     uint32_t message_element_count;
     uint32_t message_produced_total_count;
     uint32_t message_consumed_total_count;
 
-    uint32_t prefix_file_size;
-    char*    b_prefixes_file;
-    char*    b_prefixes_file_staging;
-    uint32_t prefix_console_size;
-    char*    b_prefixes_console;
-    char*    b_prefixes_console_staging;
-    uint32_t prefix_time_size;
-    char*    b_prefixes_time;
-    uint32_t prefix_source_location_size;
-    char*    b_prefixes_source_location;
+    size_t prefix_file_size;
+    char*  b_prefixes_file;
+    char*  b_prefixes_file_staging;
+    size_t prefix_console_size;
+    char*  b_prefixes_console;
+    char*  b_prefixes_console_staging;
+    size_t prefix_time_size;
+    char*  b_prefixes_time;
+    size_t prefix_source_location_size;
+    char*  b_prefixes_source_location;
 
-    uint32_t  message_formatted_max_size;
+    size_t    message_formatted_max_size;
     char*     b_messages_formatted;
     char*     b_messages_formatted_staging;
-    uint32_t* b_message_lengths;
+    size_t*   b_message_lengths;
     uint32_t* b_message_levels;
 
     char* s_filename;

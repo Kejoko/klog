@@ -76,6 +76,8 @@ endif ()
 # If the compiler is clang, we need to do some buffoonery to get -std=c99 instead of -std=gnu99
 set(CMAKE_C_STANDARD 99)
 set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+message(STATUS "C Standard: C${CMAKE_C_STANDARD}")
 
 message(STATUS "C Compiler Path: ${CMAKE_C_COMPILER}")
 message(STATUS "C Compiler Version: ${CMAKE_C_COMPILER_VERSION}")

@@ -66,19 +66,19 @@ bool klog_async_consume(
     klog_platform_mutex_lock(g_klog_state.p_mutex_consumer);
     /* @todo This can move out of the shared block behind a consumer specific lock */
     /* Get our current consuming index and update the next consumer's index into the ring buffers */
-    const uint32_t message_element_consumer_idx = g_klog_state.message_element_consumer_idx;
-    g_klog_state.message_element_consumer_idx   = g_klog_state.message_element_consumer_idx + 1;
+    const size_t message_element_consumer_idx = g_klog_state.message_element_consumer_idx;
+    g_klog_state.message_element_consumer_idx = g_klog_state.message_element_consumer_idx + 1;
     if (g_klog_state.message_element_consumer_idx >= g_klog_state.message_element_count) {
         g_klog_state.message_element_consumer_idx = 0;
     }
     klog_platform_mutex_unlock(g_klog_state.p_mutex_consumer);
 
     /* Copy everything from the producer's buffers to our staging buffers, let the producer know it can go again */
-    const uint32_t offset_file               = (g_klog_state.prefix_file_size + 1) * message_element_consumer_idx;
-    const uint32_t offset_console            = (g_klog_state.prefix_console_size + 1) * message_element_consumer_idx;
-    const uint32_t offset_messages_formatted = g_klog_state.message_formatted_max_size * message_element_consumer_idx;
+    const size_t offset_file                 = (g_klog_state.prefix_file_size + 1) * message_element_consumer_idx;
+    const size_t offset_console              = (g_klog_state.prefix_console_size + 1) * message_element_consumer_idx;
+    const size_t offset_messages_formatted   = g_klog_state.message_formatted_max_size * message_element_consumer_idx;
     enum KlogLevel requested_level           = 0;
-    uint32_t       actual_message_length     = 0;
+    size_t         actual_message_length     = 0;
     {
         /* These operations are done in the same order as in the producer, so we can have a higher degree of parellelism */
 
