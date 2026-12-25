@@ -300,8 +300,9 @@ KlogString klog_format_source_location(
     memcpy(s_source_location, s_filename, filename_size_copy);
 
     /* Format the remainder after the filename has been populated */
+    /* We pass 6 to snprintf because 1 for colon, 4 for line number digits, 1 for null char */
     const uint32_t line_number_adjusted = line_number <= 9999 ? line_number : 9999;
-    sprintf(s_source_location + filename_size_max, ":%4d", line_number_adjusted);
+    snprintf(s_source_location + filename_size_max, 6, ":%4d", line_number_adjusted);
 
     /* We are not reporting the null terminator in our length */
     const KlogString packed_source_location = { size_total, s_source_location };

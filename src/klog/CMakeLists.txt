@@ -53,6 +53,7 @@ if (KLOG_BUILD_TESTS)
     create_functional_test(ft/ft-klog_basic.c klog)
     create_functional_test(ft/ft-klog_console.c klog)
     create_functional_test(ft/ft-klog_file.c klog)
+    # create_functional_test(ft/ft-klog_stress_st_sync.c klog) # commented out because takes long
     create_functional_test(ft/ft-klog_fail_uninitialized.c klog EXPECT_FAILURE)
     create_functional_test(ft/ft-klog_fail_logger_limit.c klog EXPECT_FAILURE IGNORE_MEMORY)
     create_functional_test(ft/ft-klog_fail_level.c klog EXPECT_FAILURE IGNORE_MEMORY)

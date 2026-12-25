@@ -26,7 +26,7 @@ void do_test(
     const KlogLoggerHandle* a_handles[NUM_LOGGERS];
     for (uint32_t i = 0; i < NUM_LOGGERS; ++i) {
         char* const s_logger_name = malloc(4);
-        sprintf(s_logger_name, "%.3d", i);
+        snprintf(s_logger_name, 4, "%.3d", i);
 
         a_handles[i] = klog_logger_create(s_logger_name, 3);
         klog_logger_level_set(a_handles[i], KLOG_LEVEL_TRACE);

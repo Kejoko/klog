@@ -105,7 +105,7 @@ int check(
         }
 
         /* Compare actual value - first create the string representing the current formatted index */
-        char* b_digits = malloc(g_message_digit_count + 1); /* Need space for sprintf's null char */
+        char* b_digits = malloc(g_message_digit_count + 1); /* Need space for snprintf's null char */
         snprintf(b_digits, g_message_digit_count + 1, "%04d", idx_message);
         if (strncmp(buffer + g_prefix_length, b_digits, g_message_digit_count) != 0) {
             printf(
