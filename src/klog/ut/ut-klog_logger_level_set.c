@@ -26,7 +26,7 @@ int set_levels(
         const uint32_t desired_level = i % KLOG_LEVEL_COUNT;
 
         char* s_name = malloc(max_name_length + 1);
-        sprintf(s_name, "%.3d", i);
+        snprintf(s_name, max_name_length + 1, "%.3d", i);
 
         const KlogLoggerHandle* p_handle = klog_logger_create(s_name, max_name_length);
         klog_logger_level_set(p_handle, desired_level);

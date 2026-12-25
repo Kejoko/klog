@@ -106,7 +106,7 @@ int check(
 
         /* Compare actual value - first create the string representing the current formatted index */
         char* b_digits = malloc(g_message_digit_count + 1); /* Need space for sprintf's null char */
-        sprintf(b_digits, "%04d", idx_message);
+        snprintf(b_digits, g_message_digit_count + 1, "%04d", idx_message);
         if (strncmp(buffer + g_prefix_length, b_digits, g_message_digit_count) != 0) {
             printf(
                 "Line %d does not contain the digits: \"%.*s\" != \"%.*s\"\n",

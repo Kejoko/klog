@@ -63,7 +63,7 @@ int create_multiple_loggers(
 
     for (uint32_t i = 0; i < logger_count_max; ++i) {
         char* s_name = malloc(max_name_length + 1);
-        sprintf(s_name, "%.3d", i);
+        snprintf(s_name, max_name_length + 1, "%.3d", i);
 
         const KlogLoggerHandle* p_handle = klog_logger_create(s_name, max_name_length);
 
