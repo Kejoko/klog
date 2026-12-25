@@ -40,9 +40,10 @@ char* klog_format_filename(
     /*                                20+                        012345 */
     const size_t prefix_length        = strlen(s_sanitized_prefix) + 1; /* +1 for null terminator */
     const size_t full_filename_length = prefix_length + 25 + 1;         /* +1 for null terminator */
-    char* const    full_filename        = alloc_cb(full_filename_length);
-    sprintf(
+    char* const  full_filename        = alloc_cb(full_filename_length);
+    snprintf(
         full_filename,
+        full_filename_length,
         "%s_%.4d%.2d%.2d_%.2d%.2d%.2d_%.4d.log",
         s_sanitized_prefix, /* %s expects a null terminated string */
         timepoint.year,
@@ -256,8 +257,9 @@ KlogString klog_format_time(
     /* Time prefix: DDD:HH:MM:SS:SSSSSS */
     /* Length: 00+  123456789           */
     /*         10+           0123456789 */
-    sprintf(
+    snprintf(
         s_time,
+        G_klog_time_string_length,
         "%.3d:%.2d:%.2d:%.2d:%.6d",
         timepoint.day_year,
         timepoint.hour,
