@@ -45,9 +45,9 @@ enum KlogLevel {
  * @var use_timestamp Whether or not to report the timestamp at which the message was submitted.
  */
 typedef struct {
-    uint32_t logger_name_length_max;
-    uint32_t message_length_max;
-    uint32_t source_length_max;
+    size_t logger_name_length_max;
+    size_t message_length_max;
+    size_t source_length_max;
     bool     use_thread_id;
     bool     use_timestamp;
 } KlogFormatInfo;

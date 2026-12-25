@@ -241,7 +241,7 @@ int multiple_elements(
     }
 
     if (g_klog_state.message_element_count != num_elements) {
-        printf("Klog message element count should be %zu, but is %zu\n", num_elements, g_klog_state.message_element_count);
+        printf("Klog message element count should be %d, but is %d\n", num_elements, g_klog_state.message_element_count);
         return 1;
     }
 
@@ -392,7 +392,7 @@ int multiple_elements(
     }
 
     printf(
-        "!!!!!!!!Checking buffer starting %p through %p (%d bytes)\n",
+        "!!!!!!!!Checking buffer starting %p through %p (%zu bytes)\n",
         g_klog_state.b_messages_formatted + (message_total_length * 1),
         g_klog_state.b_messages_formatted + (message_total_length * 1) + message_total_length,
         message_length_max

@@ -423,9 +423,10 @@ const KlogLoggerHandle* klog_logger_create(
         exit(KLOG_EXIT_CODE);
     }
 
+    /* This is uint32_t instead of size_t because we use this to assign to the uint32_t handle of the logger */
     const uint32_t current_logger_index = g_klog_state.number_loggers_created;
 
-    const uint32_t logger_name_start_index = current_logger_index * g_klog_config.format.logger_name_length_max;
+    const size_t logger_name_start_index = current_logger_index * g_klog_config.format.logger_name_length_max;
     klog_format_logger_name(
         s_logger_name,
         name_length,
@@ -573,7 +574,7 @@ void klog_log(
     /* Get the information to create the message prefixes */
     /* b_logger_names doesn't need to be behind a mutex because it will never get updated after creation */
     const uint32_t    thread_id         = (uint32_t)klog_platform_get_current_thread_id();
-    const uint32_t    logger_name_index = p_logger_handle->value * g_klog_config.format.logger_name_length_max;
+    const size_t      logger_name_index = p_logger_handle->value * g_klog_config.format.logger_name_length_max;
     const char* const s_logger_name     = &(g_klog_state.b_logger_names[logger_name_index]);
     const char* const s_level           = &(g_klog_state.b_level_strings[G_klog_level_string_length * requested_level]);
     const char* const s_level_colored   = &(g_klog_state.b_level_strings_colored[G_klog_colored_level_string_length * requested_level]);
