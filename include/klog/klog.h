@@ -48,8 +48,8 @@ typedef struct {
     size_t logger_name_length_max;
     size_t message_length_max;
     size_t source_length_max;
-    bool     use_thread_id;
-    bool     use_timestamp;
+    bool   use_thread_id;
+    bool   use_timestamp;
 } KlogFormatInfo;
 
 /**

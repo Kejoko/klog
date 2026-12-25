@@ -126,7 +126,7 @@ bool klog_initialize_are_parameters_valid(
 
 char* klog_initialize_buffer(
     const uint32_t number_elements,
-    const size_t element_length_max,
+    const size_t   element_length_max,
     const char     fill_char,
     const bool     null_terminate,
     void* (* const alloc_cb)(
@@ -135,12 +135,12 @@ char* klog_initialize_buffer(
 ) {
     const size_t element_length_max_real = null_terminate ? element_length_max + 1 : element_length_max;
     const size_t total_size              = number_elements * element_length_max_real;
-    char* const    b_buffer              = alloc_cb(total_size);
+    char* const  b_buffer                = alloc_cb(total_size);
     memset(b_buffer, fill_char, total_size);
     if (null_terminate) {
         for (size_t i = 0; i < number_elements; ++i) {
             const size_t end_index = (i * element_length_max_real) + (element_length_max_real - 1);
-            b_buffer[end_index]      = '\0';
+            b_buffer[end_index]    = '\0';
         }
     }
 
@@ -212,8 +212,8 @@ char* klog_initialize_level_strings_buffer(
     memcpy(&b_level_strings[KLOG_LEVEL_TRACE * G_klog_level_string_length], trace_string, strlen(trace_string));
 
     kdprintf("Created logger level strings array\n");
-    kdprintf("  start: %p\n", (void*)b_level_strings);
-    kdprintf("  end  : %p\n", (void*)(b_level_strings + level_string_array_total_bytes));
+    kdprintf("  start: %p\n",  (void*)b_level_strings);
+    kdprintf("  end  : %p\n",  (void*)(b_level_strings + level_string_array_total_bytes));
     kdprintf("  size : %zu\n", level_string_array_total_bytes);
 
     return b_level_strings;
@@ -242,8 +242,8 @@ char* klog_initialize_colored_level_strings_buffer(
     memcpy(&b_colored_level_strings[KLOG_LEVEL_TRACE * G_klog_colored_level_string_length], trace_string, strlen(trace_string));
 
     kdprintf("Created colored logger level strings array\n");
-    kdprintf("  start: %p\n", (void*)b_colored_level_strings);
-    kdprintf("  end  : %p\n", (void*)(b_colored_level_strings + colored_level_string_array_total_bytes));
+    kdprintf("  start: %p\n",  (void*)b_colored_level_strings);
+    kdprintf("  end  : %p\n",  (void*)(b_colored_level_strings + colored_level_string_array_total_bytes));
     kdprintf("  size : %zu\n", colored_level_string_array_total_bytes);
 
     return b_colored_level_strings;

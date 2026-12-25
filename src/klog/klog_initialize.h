@@ -46,7 +46,7 @@ bool klog_initialize_are_parameters_valid(
  */
 char* klog_initialize_buffer(
     const uint32_t number_elements,
-    const size_t element_length_max,
+    const size_t   element_length_max,
     const char     fill_char,
     const bool     null_terminate,
     void* (* const alloc_cb)(

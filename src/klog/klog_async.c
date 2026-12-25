@@ -74,9 +74,9 @@ bool klog_async_consume(
     klog_platform_mutex_unlock(g_klog_state.p_mutex_consumer);
 
     /* Copy everything from the producer's buffers to our staging buffers, let the producer know it can go again */
-    const size_t offset_file                 = (g_klog_state.prefix_file_size + 1) * message_element_consumer_idx;
-    const size_t offset_console              = (g_klog_state.prefix_console_size + 1) * message_element_consumer_idx;
-    const size_t offset_messages_formatted   = g_klog_state.message_formatted_max_size * message_element_consumer_idx;
+    const size_t   offset_file               = (g_klog_state.prefix_file_size + 1) * message_element_consumer_idx;
+    const size_t   offset_console            = (g_klog_state.prefix_console_size + 1) * message_element_consumer_idx;
+    const size_t   offset_messages_formatted = g_klog_state.message_formatted_max_size * message_element_consumer_idx;
     enum KlogLevel requested_level           = 0;
     size_t         actual_message_length     = 0;
     {

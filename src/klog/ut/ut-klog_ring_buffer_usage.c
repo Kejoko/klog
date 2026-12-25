@@ -11,11 +11,11 @@
 int no_async_param(
     void
 ) {
-    const size_t  logger_name_length          = 6;
-    const size_t  message_length_max          = 7;
-    const size_t  message_total_length_length = message_length_max + 1;
-    KlogFormatInfo  format_info               = { logger_name_length, message_length_max, 0, false, false };
-    KlogConsoleInfo console_info              = { KLOG_LEVEL_TRACE, false };
+    const size_t    logger_name_length          = 6;
+    const size_t    message_length_max          = 7;
+    const size_t    message_total_length_length = message_length_max + 1;
+    KlogFormatInfo  format_info                 = { logger_name_length, message_length_max, 0, false, false };
+    KlogConsoleInfo console_info                = { KLOG_LEVEL_TRACE, false };
     klog_initialize(5, format_info, NULL, &console_info, NULL, NULL);
 
     if (g_klog_state.message_element_producer_idx != 0) {
@@ -28,7 +28,13 @@ int no_async_param(
         return 1;
     }
 
-    const size_t prefix_size = klog_format_prefix_length_get(false, false, logger_name_length, false, 0);
+    const size_t prefix_size = klog_format_prefix_length_get(
+        false,
+        false,
+        logger_name_length,
+        false,
+        0
+    );
     if (g_klog_state.prefix_file_size != prefix_size) {
         printf("Klog file prefix size should be %zu, but actually is %zu\n", prefix_size, g_klog_state.prefix_console_size);
         return 1;
@@ -39,7 +45,11 @@ int no_async_param(
     }
 
     if (g_klog_state.message_formatted_max_size != message_total_length_length) {
-        printf("Klog message max length should be %zu but it is %zu\n", message_total_length_length, g_klog_state.message_formatted_max_size);
+        printf(
+            "Klog message max length should be %zu but it is %zu\n",
+            message_total_length_length,
+            g_klog_state.message_formatted_max_size
+        );
         return 1;
     }
 
@@ -111,9 +121,9 @@ int no_async_param(
 int single_element(
     void
 ) {
-    const size_t  logger_name_length   = 8;
-    const size_t  message_length_max   = 11;
-    const size_t  message_total_length = message_length_max + 1;
+    const size_t    logger_name_length   = 8;
+    const size_t    message_length_max   = 11;
+    const size_t    message_total_length = message_length_max + 1;
     const uint32_t  num_elements         = 1;
     KlogFormatInfo  format_info          = { logger_name_length, message_length_max, 0, false, false };
     KlogAsyncInfo   async_info           = { num_elements, 3, false, false };
@@ -213,14 +223,14 @@ int single_element(
 int multiple_elements(
     void
 ) {
-    const uint32_t  num_loggers        = 4;
-    const size_t  logger_name_length   = 3;
-    const size_t  message_length_max   = 7;                      /* good length to set manually if needed */
-    const size_t  message_total_length = message_length_max + 1; /* +1 because each is null terminated */
-    const uint32_t  num_elements       = 3;
-    KlogFormatInfo  format_info        = { logger_name_length, message_length_max, 0, false, false };
-    KlogAsyncInfo   async_info         = { num_elements, 3, false, false };
-    KlogConsoleInfo console_info       = { KLOG_LEVEL_DEBUG, false };
+    const uint32_t  num_loggers          = 4;
+    const size_t    logger_name_length   = 3;
+    const size_t    message_length_max   = 7;                      /* good length to set manually if needed */
+    const size_t    message_total_length = message_length_max + 1; /* +1 because each is null terminated */
+    const uint32_t  num_elements         = 3;
+    KlogFormatInfo  format_info          = { logger_name_length, message_length_max, 0, false, false };
+    KlogAsyncInfo   async_info           = { num_elements, 3, false, false };
+    KlogConsoleInfo console_info         = { KLOG_LEVEL_DEBUG, false };
     klog_initialize(num_loggers, format_info, &async_info, &console_info, NULL, NULL);
 
     if (g_klog_state.message_element_producer_idx != 0) {

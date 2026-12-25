@@ -137,7 +137,7 @@ int length_1(
 int length_normal(
     void
 ) {
-    const size_t length_provided     = 5;
+    const size_t   length_provided     = 5;
     const char*    s_filename_provided = "Hello";
     const uint32_t line_provided       = 420;
 
@@ -150,7 +150,7 @@ int length_normal(
 int empty_filename(
     void
 ) {
-    const size_t length_provided     = 10;
+    const size_t   length_provided     = 10;
     const char*    s_filename_provided = "";
     const uint32_t line_provided       = 6969;
 
@@ -163,7 +163,7 @@ int empty_filename(
 int padded_filename(
     void
 ) {
-    const size_t length_provided     = 50;
+    const size_t   length_provided     = 50;
     const char*    s_filename_provided = " pad ";
     const uint32_t line_provided       = 6;
 
@@ -176,7 +176,7 @@ int padded_filename(
 int padded_line_number(
     void
 ) {
-    const size_t length_provided     = 3;
+    const size_t   length_provided     = 3;
     const char*    s_filename_provided = "yippee";
     const uint32_t line_provided       = 0;
 
@@ -189,7 +189,7 @@ int padded_line_number(
 int max_line_number(
     void
 ) {
-    const size_t length_provided     = 3;
+    const size_t   length_provided     = 3;
     const char*    s_filename_provided = "yippee";
     const uint32_t line_provided       = 9999;
 
@@ -202,7 +202,7 @@ int max_line_number(
 int truncated_line_number(
     void
 ) {
-    const size_t length_provided     = 3;
+    const size_t   length_provided     = 3;
     const char*    s_filename_provided = "yippee";
     const uint32_t line_provided       = 123456;
 

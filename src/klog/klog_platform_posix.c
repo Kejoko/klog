@@ -263,4 +263,3 @@ void klog_platform_posix_translation_unit_filler(
 ) {}
 
 #endif /* defined(__unix__) || defined(__linux__) || defined(__APPLE__) */
-

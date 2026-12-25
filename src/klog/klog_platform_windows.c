@@ -159,4 +159,3 @@ void klog_platform_windows_translation_unit_filler(
 ) {}
 
 #endif /* defined(_WIN32) */
-

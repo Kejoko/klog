@@ -60,14 +60,14 @@ void run(
 
     /* For some reason we have a negative duraiton ... why??? */
     printf("  - For some reason we have a negative duration\n");
-    printf("  - start point: %f\n", start_seconds);
-    printf("    - seconds: %" PRIu64 "\n",   start.second_j2k);
-    printf("    - micros : %d\n",   start.microsecond);
-    printf("    - usec 2 : %f\n",   ((double)start.microsecond / 1000000.0));
-    printf("  - end   point: %f\n", end_seconds);
-    printf("    - seconds: %" PRIu64 "\n",   end.second_j2k);
-    printf("    - micros : %d\n",   end.microsecond);
-    printf("    - usec 2 : %f\n",   ((double)end.microsecond / 1000000.0));
+    printf("  - start point: %f\n",        start_seconds);
+    printf("    - seconds: %" PRIu64 "\n", start.second_j2k);
+    printf("    - micros : %d\n",          start.microsecond);
+    printf("    - usec 2 : %f\n",          ((double)start.microsecond / 1000000.0));
+    printf("  - end   point: %f\n",        end_seconds);
+    printf("    - seconds: %" PRIu64 "\n", end.second_j2k);
+    printf("    - micros : %d\n",          end.microsecond);
+    printf("    - usec 2 : %f\n",          ((double)end.microsecond / 1000000.0));
     if (g_klog_state.s_filename == NULL) {
         printf("  - output filename is NULL!\n");
     } else {
