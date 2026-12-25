@@ -26,7 +26,7 @@ void klog_output(
     while (i_starting_character <= actual_message_length) {
         const char* const p_newline         = strchr(s_message_formatted + i_starting_character, '\n');
         const size_t      submessage_length = p_newline
-            ? p_newline - (s_message_formatted + i_starting_character)
+            ? (size_t)(p_newline - (s_message_formatted + i_starting_character))
             : actual_message_length;
 
         const KlogString packed_message = { submessage_length, s_message_formatted + i_starting_character };

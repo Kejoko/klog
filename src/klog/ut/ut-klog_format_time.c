@@ -12,15 +12,19 @@
 int check_general_format(
     void
 ) {
+    printf("1\n");
     char* b = malloc(G_klog_time_string_length + 1);
 
+    printf("2\n");
     KlogString result = klog_format_time(b);
 
+    printf("3\n");
     if (result.s == NULL) {
         printf("Resulting time string is NULL when it should not be\n");
         return 1;
     }
 
+    printf("4\n");
     const size_t length_expected = G_klog_time_string_length;
     if (result.length != length_expected) {
         printf("Resulting time string has length of %zu, when it should have a length of %zu\n", result.length, length_expected);
@@ -30,6 +34,7 @@ int check_general_format(
     const size_t   colon_indices_length = 4;
     const uint32_t colon_indices[]      = { 3, 6, 9, 12 };
 
+    printf("5\n");
     for (size_t i = 0; i < colon_indices_length; ++i) {
         const size_t current_index    = colon_indices[i];
         const char   actual_character = result.s[current_index];
@@ -39,6 +44,7 @@ int check_general_format(
         }
     }
 
+    printf("6\n");
     const char final_character = result.s[length_expected];
     if (final_character != '\0') {
         printf(
@@ -49,6 +55,7 @@ int check_general_format(
         return 1;
     }
 
+    printf("7\n");
     uint32_t  day_year      = 0;
     uint32_t  hour          = 0;
     uint32_t  minute        = 0;
@@ -60,6 +67,7 @@ int check_general_format(
         return 1;
     }
 
+    printf("8\n");
     free((char*)result.s);
 
     return 0;
@@ -74,6 +82,5 @@ int noop(
 int main(
     void
 ) {
-    return check_general_format() || noop()
-    ;
+    return check_general_format() || noop();
 }

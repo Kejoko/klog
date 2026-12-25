@@ -1,6 +1,7 @@
 #ifndef KLOG_CONSTANTS_INCLUDED
 #define KLOG_CONSTANTS_INCLUDED
 
+#include <stddef.h>
 #include <stdint.h>
 
 #include "./klog_api.h"

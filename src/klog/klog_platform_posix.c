@@ -1,14 +1,16 @@
 #if defined(__unix__) || defined(__linux__) || defined(__APPLE__)
 
-#include "./klog_platform.h"
+# include "./klog_platform.h"
 
-#include <errno.h>
-#include <stdlib.h>
-#include <string.h>
+# include <errno.h>
+# include <stdlib.h>
+# include <string.h>
+# include <unistd.h>      /* Included before sys/syscall.h for actual syscall prototype */
+# include <sys/syscall.h> /* For syscall() */
 
-#include "klog/klog.h"
+# include "klog/klog.h"
 
-#include "./klog_debug_util.h"
+# include "./klog_debug_util.h"
 
 procid_t klog_platform_get_current_thread_id(
     void
@@ -258,6 +260,7 @@ timepoint_t klog_platform_get_current_timepoint(
 
 void klog_platform_posix_translation_unit_filler(
     void
-){}
+) {}
 
 #endif /* defined(__unix__) || defined(__linux__) || defined(__APPLE__) */
+

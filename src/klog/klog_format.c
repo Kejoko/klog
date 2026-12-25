@@ -259,7 +259,7 @@ KlogString klog_format_time(
     /*         10+           0123456789 */
     snprintf(
         s_time,
-        G_klog_time_string_length,
+        G_klog_time_string_length + 1,
         "%.3d:%.2d:%.2d:%.2d:%.6d",
         timepoint.day_year,
         timepoint.hour,

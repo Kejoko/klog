@@ -1,15 +1,15 @@
 #if defined(_WIN32)
 
-#include "./klog_platform.h"
+# include "./klog_platform.h"
 
-#include <errno.h>
-#include <stdlib.h>
-#include <string.h>
-#include <time.h>
+# include <errno.h>
+# include <stdlib.h>
+# include <string.h>
+# include <time.h>
 
-#include <Windows.h>
+# include <Windows.h>
 
-#include "klog/klog.h"
+# include "klog/klog.h"
 
 procid_t klog_platform_get_current_thread_id(
     void
@@ -75,10 +75,10 @@ int klog_platform_semaphore_value_get(
 
 void klog_platform_thread_create(
     klog_platform_thread_t* p_thread,
-    void* (*thread_body)(
+    void* (*                thread_body)(
         void*
-        ),
-    void* p_arg
+    ),
+    void*                   p_arg
 ) {
     (void)p_thread;
     (void)thread_body;
@@ -87,7 +87,7 @@ void klog_platform_thread_create(
 
 void klog_platform_thread_join(
     klog_platform_thread_t* p_thread,
-    void** p_ret
+    void**                  p_ret
 ) {
     (void)p_thread;
     (void)p_ret;
@@ -104,7 +104,7 @@ const char* klog_platform_get_basename(
 ) {
     /* @todo Check for normal '/' character??? */
     const char* last_separator = strrchr(s_filepath, '\\');
-    const char* filename = last_separator + 1; /* The next character after the separator */
+    const char* filename       = last_separator + 1; /* The next character after the separator */
     return filename;
 }
 
@@ -127,7 +127,7 @@ timepoint_t klog_platform_get_current_timepoint(
     GetSystemTime(&system_time);
     SystemTimeToFileTime(&system_time, &file_time);
 
-    time = (uint64_t)file_time.dwLowDateTime;
+    time  = (uint64_t)file_time.dwLowDateTime;
     time += ((uint64_t)file_time.dwHighDateTime) << 32;
 
     const struct tm* const p_tm = localtime(&now);
@@ -152,4 +152,11 @@ timepoint_t klog_platform_get_current_timepoint(
     return timepoint;
 }
 
+#else /* defined(_WIN32) */
+
+void klog_platform_windows_translation_unit_filler(
+    void
+) {}
+
 #endif /* defined(_WIN32) */
+

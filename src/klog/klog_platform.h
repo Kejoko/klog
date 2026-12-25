@@ -12,7 +12,7 @@
 
 /* Thread / Process ID ---------------------------------------------------------------------------------------------- */
 
-# include <unistd.h>      /* For pid_t */
+# include <sys/types.h>   /* For pid_t */
 # include <sys/syscall.h> /* For syscall() */
 
 # ifndef SYS_gettid
@@ -192,14 +192,14 @@ int klog_platform_semaphore_value_get(
 /* @todo Allow for attributes upon thread creation */
 void klog_platform_thread_create(
     klog_platform_thread_t* p_thread,
-    void* (*thread_body)(
+    void* (*                thread_body)(
         void*
-        ),
-    void* p_arg
+    ),
+    void*                   p_arg
 );
 void klog_platform_thread_join(
     klog_platform_thread_t* p_thread,
-    void** p_ret
+    void**                  p_ret
 );
 
 /* Microsecond sleep */
