@@ -21,20 +21,20 @@ int check_general_format(
         return 1;
     }
 
-    const uint32_t length_expected = G_klog_time_string_length;
+    const size_t length_expected = G_klog_time_string_length;
     if (result.length != length_expected) {
-        printf("Resulting time string has length of %d, when it should have a length of %d\n", result.length, length_expected);
+        printf("Resulting time string has length of %zu, when it should have a length of %zu\n", result.length, length_expected);
         return 1;
     }
 
-    const uint32_t colon_indices_length = 4;
+    const size_t   colon_indices_length = 4;
     const uint32_t colon_indices[]      = { 3, 6, 9, 12 };
 
-    for (uint32_t i = 0; i < colon_indices_length; ++i) {
-        const uint32_t current_index    = colon_indices[i];
-        const char     actual_character = result.s[current_index];
+    for (size_t i = 0; i < colon_indices_length; ++i) {
+        const size_t current_index    = colon_indices[i];
+        const char   actual_character = result.s[current_index];
         if (actual_character != ':') {
-            printf("Index %d should be a ':' but instead it is a '%c'\n", current_index, actual_character);
+            printf("Index %zu should be a ':' but instead it is a '%c'\n", current_index, actual_character);
             return 1;
         }
     }
@@ -42,7 +42,7 @@ int check_general_format(
     const char final_character = result.s[length_expected];
     if (final_character != '\0') {
         printf(
-            "Resulting KlogString's final character (index %d, reported length + 1) should be null terminator, but instead it is '%c'\n",
+            "Resulting KlogString's final character (index %zu, reported length + 1) should be null terminator, but instead it is '%c'\n",
             length_expected,
             final_character
         );

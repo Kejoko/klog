@@ -60,11 +60,11 @@ char* klog_format_filename(
  *      will be, including the null terminating character.
  */
 size_t klog_format_prefix_length_get(
-    const bool     use_thread_id,
-    const bool     use_timestamp,
-    const uint32_t logger_name_length_max,
-    const bool     use_color,
-    const uint32_t source_length_max
+    const bool   use_thread_id,
+    const bool   use_timestamp,
+    const size_t logger_name_length_max,
+    const bool   use_color,
+    const size_t source_length_max
 );
 
 /**
@@ -187,7 +187,7 @@ KlogString klog_format_time(
  */
 KlogString klog_format_source_location(
     char*          s_source_location,
-    const uint32_t filename_size_max,
+    const size_t   filename_size_max,
     const char*    s_filepath,
     const uint32_t line_number
 );

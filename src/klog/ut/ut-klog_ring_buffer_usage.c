@@ -11,11 +11,11 @@
 int no_async_param(
     void
 ) {
-    const uint32_t  logger_name_length          = 6;
-    const uint32_t  message_length_max          = 7;
-    const uint32_t  message_total_length_length = message_length_max + 1;
-    KlogFormatInfo  format_info                 = { logger_name_length, message_length_max, 0, false, false };
-    KlogConsoleInfo console_info                = { KLOG_LEVEL_TRACE, false };
+    const size_t  logger_name_length          = 6;
+    const size_t  message_length_max          = 7;
+    const size_t  message_total_length_length = message_length_max + 1;
+    KlogFormatInfo  format_info               = { logger_name_length, message_length_max, 0, false, false };
+    KlogConsoleInfo console_info              = { KLOG_LEVEL_TRACE, false };
     klog_initialize(5, format_info, NULL, &console_info, NULL, NULL);
 
     if (g_klog_state.message_element_producer_idx != 0) {
@@ -28,18 +28,18 @@ int no_async_param(
         return 1;
     }
 
-    const uint32_t prefix_size = klog_format_prefix_length_get(false, false, logger_name_length, false, 0);
+    const size_t prefix_size = klog_format_prefix_length_get(false, false, logger_name_length, false, 0);
     if (g_klog_state.prefix_file_size != prefix_size) {
-        printf("Klog file prefix size should be %d, but actually is %d\n", prefix_size, g_klog_state.prefix_console_size);
+        printf("Klog file prefix size should be %zu, but actually is %zu\n", prefix_size, g_klog_state.prefix_console_size);
         return 1;
     }
     if (g_klog_state.prefix_console_size != prefix_size) {
-        printf("Klog console prefix size should be %d, but actually is %d\n", prefix_size, g_klog_state.prefix_console_size);
+        printf("Klog console prefix size should be %zu, but actually is %zu\n", prefix_size, g_klog_state.prefix_console_size);
         return 1;
     }
 
     if (g_klog_state.message_formatted_max_size != message_total_length_length) {
-        printf("Klog message max length should be %d but it is %d\n", message_total_length_length, g_klog_state.message_formatted_max_size);
+        printf("Klog message max length should be %zu but it is %zu\n", message_total_length_length, g_klog_state.message_formatted_max_size);
         return 1;
     }
 
@@ -111,9 +111,9 @@ int no_async_param(
 int single_element(
     void
 ) {
-    const uint32_t  logger_name_length   = 8;
-    const uint32_t  message_length_max   = 11;
-    const uint32_t  message_total_length = message_length_max + 1;
+    const size_t  logger_name_length   = 8;
+    const size_t  message_length_max   = 11;
+    const size_t  message_total_length = message_length_max + 1;
     const uint32_t  num_elements         = 1;
     KlogFormatInfo  format_info          = { logger_name_length, message_length_max, 0, false, false };
     KlogAsyncInfo   async_info           = { num_elements, 3, false, false };
@@ -130,18 +130,18 @@ int single_element(
         return 1;
     }
 
-    const uint32_t prefix_size = klog_format_prefix_length_get(false, false, logger_name_length, false, 0);
+    const size_t prefix_size = klog_format_prefix_length_get(false, false, logger_name_length, false, 0);
     if (g_klog_state.prefix_file_size != prefix_size) {
-        printf("Klog file prefix size should be %d, but actually is %d\n", prefix_size, g_klog_state.prefix_console_size);
+        printf("Klog file prefix size should be %zu, but actually is %zu\n", prefix_size, g_klog_state.prefix_console_size);
         return 1;
     }
     if (g_klog_state.prefix_console_size != prefix_size) {
-        printf("Klog console prefix size should be %d, but actually is %d\n", prefix_size, g_klog_state.prefix_console_size);
+        printf("Klog console prefix size should be %zu, but actually is %zu\n", prefix_size, g_klog_state.prefix_console_size);
         return 1;
     }
 
     if (g_klog_state.message_formatted_max_size != message_length_max + 1) {
-        printf("Klog message max length should be %d but it is %d\n", message_length_max + 1, g_klog_state.message_formatted_max_size);
+        printf("Klog message max length should be %zu but it is %zu\n", message_length_max + 1, g_klog_state.message_formatted_max_size);
         return 1;
     }
 
@@ -213,14 +213,14 @@ int single_element(
 int multiple_elements(
     void
 ) {
-    const uint32_t  num_loggers          = 4;
-    const uint32_t  logger_name_length   = 3;
-    const uint32_t  message_length_max   = 7;                      /* good length to set manually if needed */
-    const uint32_t  message_total_length = message_length_max + 1; /* +1 because each is null terminated */
-    const uint32_t  num_elements         = 3;
-    KlogFormatInfo  format_info          = { logger_name_length, message_length_max, 0, false, false };
-    KlogAsyncInfo   async_info           = { num_elements, 3, false, false };
-    KlogConsoleInfo console_info         = { KLOG_LEVEL_DEBUG, false };
+    const uint32_t  num_loggers        = 4;
+    const size_t  logger_name_length   = 3;
+    const size_t  message_length_max   = 7;                      /* good length to set manually if needed */
+    const size_t  message_total_length = message_length_max + 1; /* +1 because each is null terminated */
+    const uint32_t  num_elements       = 3;
+    KlogFormatInfo  format_info        = { logger_name_length, message_length_max, 0, false, false };
+    KlogAsyncInfo   async_info         = { num_elements, 3, false, false };
+    KlogConsoleInfo console_info       = { KLOG_LEVEL_DEBUG, false };
     klog_initialize(num_loggers, format_info, &async_info, &console_info, NULL, NULL);
 
     if (g_klog_state.message_element_producer_idx != 0) {
@@ -241,22 +241,22 @@ int multiple_elements(
     }
 
     if (g_klog_state.message_element_count != num_elements) {
-        printf("Klog message element count should be %d, but is %d\n", num_elements, g_klog_state.message_element_count);
+        printf("Klog message element count should be %zu, but is %zu\n", num_elements, g_klog_state.message_element_count);
         return 1;
     }
 
-    const uint32_t prefix_size = klog_format_prefix_length_get(false, false, logger_name_length, false, 0) + 1;
+    const size_t prefix_size = klog_format_prefix_length_get(false, false, logger_name_length, false, 0) + 1;
     if (g_klog_state.prefix_file_size != prefix_size - 1) {
-        printf("Klog file prefix size should be %d, but actually is %d\n", prefix_size - 1, g_klog_state.prefix_console_size);
+        printf("Klog file prefix size should be %zu, but actually is %zu\n", prefix_size - 1, g_klog_state.prefix_console_size);
         return 1;
     }
     if (g_klog_state.prefix_console_size != prefix_size - 1) {
-        printf("Klog console prefix size should be %d, but actually is %d\n", prefix_size - 1, g_klog_state.prefix_console_size);
+        printf("Klog console prefix size should be %zu, but actually is %zu\n", prefix_size - 1, g_klog_state.prefix_console_size);
         return 1;
     }
 
     if (g_klog_state.message_formatted_max_size != message_total_length) {
-        printf("Klog message max length should be %d but it is %d\n", message_total_length, g_klog_state.message_formatted_max_size);
+        printf("Klog message max length should be %zu but it is %zu\n", message_total_length, g_klog_state.message_formatted_max_size);
         return 1;
     }
 
@@ -301,10 +301,10 @@ int multiple_elements(
     /* First logging statement */
 
     printf("Buffer before first log:\n");
-    for (uint32_t byte_idx = 0; byte_idx < message_total_length * num_elements; ++byte_idx) {
+    for (size_t byte_idx = 0; byte_idx < message_total_length * num_elements; ++byte_idx) {
         const char    byte   = g_klog_state.b_messages_formatted[byte_idx];
         const int16_t casted = (int16_t)byte;
-        printf("%d = %d\n", byte_idx, casted);
+        printf("%zu = %d\n", byte_idx, casted);
     }
 
     char* dirty_message_buffer = malloc(message_total_length);
@@ -312,7 +312,7 @@ int multiple_elements(
     if (memcmp(g_klog_state.b_messages_formatted + (message_total_length * 0), dirty_message_buffer, message_total_length)) {
         printf(
             "Klog formatted message buffer element 0 should be dirty ('K') before logging anything, but instead it contains \"%.*s\"\n",
-            message_total_length,
+            (int)message_total_length,
             g_klog_state.b_messages_formatted + (message_total_length * 0)
         );
         return 1;
@@ -385,10 +385,10 @@ int multiple_elements(
     /* Second logging statement */
 
     printf("Buffer after first log:\n");
-    for (uint32_t byte_idx = 0; byte_idx < message_total_length * num_elements; ++byte_idx) {
+    for (size_t byte_idx = 0; byte_idx < message_total_length * num_elements; ++byte_idx) {
         const char    byte   = g_klog_state.b_messages_formatted[byte_idx];
         const int16_t casted = (int16_t)byte;
-        printf("%d = %d\n", byte_idx, casted);
+        printf("%zu = %d\n", byte_idx, casted);
     }
 
     printf(
@@ -400,7 +400,7 @@ int multiple_elements(
     if (memcmp(g_klog_state.b_messages_formatted + (message_total_length * 1), dirty_message_buffer, message_total_length)) {
         printf(
             "Klog formatted message buffer element 1 should be dirty ('K') after logging at info level 1 time, but instead it contains \"%.*s\"\n",
-            message_total_length,
+            (int)message_total_length,
             g_klog_state.b_messages_formatted + (message_total_length * 1)
         );
         return 1;

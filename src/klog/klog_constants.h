@@ -14,7 +14,7 @@
  * @note This is always used for file logging, and is used for console
  *      logging when we are not using colored levels.
  */
-extern KLOG_API const uint32_t G_klog_level_string_length;
+extern KLOG_API const size_t G_klog_level_string_length;
 
 /**
  * @brief The length of the string representing the current level
@@ -22,12 +22,12 @@ extern KLOG_API const uint32_t G_klog_level_string_length;
  * @note This is only used when console logging with colored logs
  *      enabled.
  */
-extern KLOG_API const uint32_t G_klog_colored_level_string_length;
+extern KLOG_API const size_t G_klog_colored_level_string_length;
 
 /**
  * @brief The length of the string representing the timestamp.
  */
-extern KLOG_API const uint32_t G_klog_time_string_length;
+extern KLOG_API const size_t G_klog_time_string_length;
 
 /**
  * @brief The number of different logging levels we have available.

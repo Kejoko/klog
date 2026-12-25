@@ -24,7 +24,7 @@ int length_0(
     const size_t actual = klog_format_prefix_length_get(false, false, 5, false, 0);
 
     if (actual != expected) {
-        printf("Prefix length for \"%s\" should be %d, got %d\n", s, expected, actual);
+        printf("Prefix length for \"%s\" should be %zu, got %zu\n", s, expected, actual);
         return 1;
     }
 
@@ -43,7 +43,7 @@ int length_color(
     const size_t actual = klog_format_prefix_length_get(false, false, 10, true, 0);
 
     if (actual != expected) {
-        printf("Prefix length for \"%s\" should be %d, got %d\n", s, expected, actual);
+        printf("Prefix length for \"%s\" should be %zu, got %zu\n", s, expected, actual);
         return 1;
     }
 
@@ -59,7 +59,7 @@ int length_source_location(
     const size_t actual = klog_format_prefix_length_get(false, false, 3, true, 16);
 
     if (actual != expected) {
-        printf("Prefix length for \"%s\" should be %d, got %d\n", s, expected, actual);
+        printf("Prefix length for \"%s\" should be %zu, got %zu\n", s, expected, actual);
         return 1;
     }
 
@@ -75,7 +75,7 @@ int length_timestamp(
     const size_t actual = klog_format_prefix_length_get(false, true, 9, false, 8);
 
     if (actual != expected) {
-        printf("prefix length for \"%s\" should be %d, got %d\n", s, expected, actual);
+        printf("prefix length for \"%s\" should be %zu, got %zu\n", s, expected, actual);
         return 1;
     }
 
@@ -91,7 +91,7 @@ int length_thread_id(
     const size_t actual = klog_format_prefix_length_get(true, true, 9, false, 0);
 
     if (actual != expected) {
-        printf("prefix length for \"%s\" should be %d, got %d\n", s, expected, actual);
+        printf("prefix length for \"%s\" should be %zu, got %zu\n", s, expected, actual);
         return 1;
     }
 
@@ -107,7 +107,7 @@ int length_all(
     const size_t actual = klog_format_prefix_length_get(true, true, 6, true, 7);
 
     if (actual != expected) {
-        printf("prefix length for \"%s\" should be %d, got %d\n", s, expected, actual);
+        printf("prefix length for \"%s\" should be %zu, got %zu\n", s, expected, actual);
         return 1;
     }
 
@@ -223,7 +223,7 @@ int just_time(
 
     if (result.length != length_expected) {
         printf(
-            "Resulting KlogString's length is %d but should be %d due to only the time string being provided length\n",
+            "Resulting KlogString's length is %zu but should be %d due to only the time string being provided length\n",
             result.length,
             length_expected
         );
@@ -267,7 +267,7 @@ int just_name(
 
     if (result.length != length_expected) {
         printf(
-            "Resulting KlogString's length is %d but should be %d due to only the logger name string being provided\n",
+            "Resulting KlogString's length is %zu but should be %d due to only the logger name string being provided\n",
             result.length,
             length_expected
         );
@@ -312,7 +312,7 @@ int just_level(
 
     if (result.length != length_expected) {
         printf(
-            "Resulting KlogString's length is %d but should be %d due to only the level string being provided\n",
+            "Resulting KlogString's length is %zu but should be %d due to only the level string being provided\n",
             result.length,
             length_expected
         );
@@ -356,7 +356,7 @@ int just_source_location(
 
     if (result.length != length_expected) {
         printf(
-            "Resulting KlogString's length is %d but should be %d due to only the source location being provided\n",
+            "Resulting KlogString's length is %zu but should be %d due to only the source location being provided\n",
             result.length,
             length_expected
         );
@@ -405,7 +405,7 @@ int subset_1(
     KlogString     result          = klog_format_message_prefix(s, &thread_id, &packed_time, &packed_name, NULL, NULL);
 
     if (result.length != length_expected) {
-        printf("Resulting KlogString's length is %d but should be %d\n", result.length, length_expected);
+        printf("Resulting KlogString's length is %zu but should be %d\n", result.length, length_expected);
         return 1;
     }
 
@@ -453,7 +453,7 @@ int subset_2(
     KlogString     result          = klog_format_message_prefix(s, NULL, &packed_time, &packed_name, &packed_level, NULL);
 
     if (result.length != length_expected) {
-        printf("Resulting KlogString's length is %d but should be %d\n", result.length, length_expected);
+        printf("Resulting KlogString's length is %zu but should be %d\n", result.length, length_expected);
         return 1;
     }
 
@@ -501,7 +501,7 @@ int subset_3(
     KlogString     result          = klog_format_message_prefix(s, NULL, NULL, &packed_name, &packed_level, &packed_source_location);
 
     if (result.length != length_expected) {
-        printf("Resulting KlogString's length is %d but should be %d\n", result.length, length_expected);
+        printf("Resulting KlogString's length is %zu but should be %d\n", result.length, length_expected);
         return 1;
     }
 
@@ -563,7 +563,7 @@ int everything(
     );
 
     if (result.length != length_expected) {
-        printf("Resulting KlogString's length is %d but should be %d\n", result.length, length_expected);
+        printf("Resulting KlogString's length is %zu but should be %d\n", result.length, length_expected);
         return 1;
     }
 
@@ -623,7 +623,7 @@ int shortened_strings(
     );
 
     if (result.length != length_expected) {
-        printf("Resulting KlogString's length is %d but should be %d\n", result.length, length_expected);
+        printf("Resulting KlogString's length is %zu but should be %d\n", result.length, length_expected);
         return 1;
     }
 
@@ -670,7 +670,7 @@ int nominal_parameters(
     char*            b_source_location      = malloc(21);
     const KlogString packed_source_location = klog_format_source_location(b_source_location, 15, s_filename, line_number);
 
-    const uint32_t length_expected = 8 + (packed_time.length + 1) + (packed_name.length + 3) + (packed_level.length + 3)
+    const size_t length_expected = 8 + (packed_time.length + 1) + (packed_name.length + 3) + (packed_level.length + 3)
         + (packed_source_location.length + 3) + 1;
     char*      s      = malloc(length_expected);
     KlogString result = klog_format_message_prefix(
@@ -683,7 +683,7 @@ int nominal_parameters(
     );
 
     if (result.length != length_expected) {
-        printf("Resulting KlogString's length is %d but should be %d\n", result.length, length_expected);
+        printf("Resulting KlogString's length is %zu but should be %zu\n", result.length, length_expected);
         return 1;
     }
 

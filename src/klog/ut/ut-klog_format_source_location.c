@@ -10,15 +10,15 @@
 
 int perform_checks(
     KlogString* const p_result,
-    const uint32_t    length_provided,
+    const size_t      length_provided,
     const char*       s_filename_provided,
     const uint32_t    line_provided
 ) {
-    const uint32_t length_expected = length_provided + 1 + 4; /* colon, 4 digit line number */
+    const size_t length_expected = length_provided + 1 + 4; /* colon, 4 digit line number */
 
     if (p_result->length != length_expected) {
         printf(
-            "Resulting KlogString (\"%s\") length is actually %d instead of expected %d\n",
+            "Resulting KlogString (\"%s\") length is actually %zu instead of expected %zu\n",
             p_result->s,
             p_result->length,
             length_expected
@@ -27,15 +27,15 @@ int perform_checks(
     }
 
     if (p_result->s == NULL) {
-        printf("Resulting KlogString has an invalid string (NULL) when we request a max filename length of %d\n", length_expected);
+        printf("Resulting KlogString has an invalid string (NULL) when we request a max filename length of %zu\n", length_expected);
         return 1;
     }
 
     char* s_adjusted_filename            = malloc(length_provided + 1);
     s_adjusted_filename[length_provided] = '\0';
     memset(s_adjusted_filename, ' ', length_provided);
-    const uint32_t filename_provided_length       = strlen(s_filename_provided);
-    const uint32_t filename_character_copy_amount = filename_provided_length
+    const size_t filename_provided_length       = strlen(s_filename_provided);
+    const size_t filename_character_copy_amount = filename_provided_length
         <= length_provided ? filename_provided_length : length_provided;
     memcpy(s_adjusted_filename, s_filename_provided, filename_character_copy_amount);
     const int filename_comparison_result = strncmp(s_adjusted_filename, p_result->s, filename_character_copy_amount);
@@ -43,9 +43,9 @@ int perform_checks(
         printf(
             "strncmp result (%d) shows that filename portion was \"%.*s\" instead of \"%.*s\"\n",
             filename_comparison_result,
-            length_provided,
+            (int)length_provided,
             p_result->s,
-            length_provided,
+            (int)length_provided,
             s_adjusted_filename
         );
         free(s_adjusted_filename);
@@ -54,7 +54,7 @@ int perform_checks(
     free(s_adjusted_filename);
 
     if (p_result->s[length_provided] != ':') {
-        printf("Resulting KlogString does not contain a colon at character index %d\n", length_provided);
+        printf("Resulting KlogString does not contain a colon at character index %zu\n", length_provided);
         return 1;
     }
 
@@ -77,7 +77,7 @@ int perform_checks(
     const char final_character = p_result->s[length_expected];
     if (final_character != '\0') {
         printf(
-            "Resulting KlogString's final character (index %d, reported length + 1) should be null terminator, but instead it is '%c'\n",
+            "Resulting KlogString's final character (index %zu, reported length + 1) should be null terminator, but instead it is '%c'\n",
             length_expected,
             final_character
         );
@@ -89,7 +89,7 @@ int perform_checks(
 
 int run_test(
     KlogString* const p_result,
-    const uint32_t    length_provided,
+    const size_t      length_provided,
     const char*       s_filename_provided,
     const uint32_t    line_provided
 ) {
@@ -103,12 +103,12 @@ int run_test(
 int none(
     void
 ) {
-    const uint32_t length_expected = 0;
-    char*          b               = NULL;
-    KlogString     result          = klog_format_source_location(b, length_expected, "Hello", 123);
+    const size_t length_expected = 0;
+    char*        b               = NULL;
+    KlogString   result          = klog_format_source_location(b, length_expected, "Hello", 123);
 
     if (result.length != length_expected) {
-        printf("Resulting KlogString length is actually %d instead of expected %d\n", result.length, length_expected);
+        printf("Resulting KlogString length is actually %zu instead of expected %zu\n", result.length, length_expected);
         return 1;
     }
 
@@ -123,7 +123,7 @@ int none(
 int length_1(
     void
 ) {
-    const uint32_t length_provided     = 1;
+    const size_t   length_provided     = 1;
     const char*    s_filename_provided = "Hello";
     const uint32_t line_provided       = 123;
 
@@ -137,7 +137,7 @@ int length_1(
 int length_normal(
     void
 ) {
-    const uint32_t length_provided     = 5;
+    const size_t length_provided     = 5;
     const char*    s_filename_provided = "Hello";
     const uint32_t line_provided       = 420;
 
@@ -150,7 +150,7 @@ int length_normal(
 int empty_filename(
     void
 ) {
-    const uint32_t length_provided     = 10;
+    const size_t length_provided     = 10;
     const char*    s_filename_provided = "";
     const uint32_t line_provided       = 6969;
 
@@ -163,7 +163,7 @@ int empty_filename(
 int padded_filename(
     void
 ) {
-    const uint32_t length_provided     = 50;
+    const size_t length_provided     = 50;
     const char*    s_filename_provided = " pad ";
     const uint32_t line_provided       = 6;
 
@@ -176,7 +176,7 @@ int padded_filename(
 int padded_line_number(
     void
 ) {
-    const uint32_t length_provided     = 3;
+    const size_t length_provided     = 3;
     const char*    s_filename_provided = "yippee";
     const uint32_t line_provided       = 0;
 
@@ -189,7 +189,7 @@ int padded_line_number(
 int max_line_number(
     void
 ) {
-    const uint32_t length_provided     = 3;
+    const size_t length_provided     = 3;
     const char*    s_filename_provided = "yippee";
     const uint32_t line_provided       = 9999;
 
@@ -202,7 +202,7 @@ int max_line_number(
 int truncated_line_number(
     void
 ) {
-    const uint32_t length_provided     = 3;
+    const size_t length_provided     = 3;
     const char*    s_filename_provided = "yippee";
     const uint32_t line_provided       = 123456;
 

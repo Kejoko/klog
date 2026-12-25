@@ -194,15 +194,15 @@ char* klog_initialize_level_strings_buffer(
         size_t size
     )
 ) {
-    const uint32_t level_string_array_total_bytes = G_klog_level_string_length * G_klog_number_levels;
-    char* const    b_level_strings                = alloc_cb(level_string_array_total_bytes);
-    const char     off_string[]                   = "off  ";
-    const char     fatal_string[]                 = "FATAL";
-    const char     error_string[]                 = "ERROR";
-    const char     warn_string[]                  = "WARN ";
-    const char     info_string[]                  = "info ";
-    const char     debug_string[]                 = "debug";
-    const char     trace_string[]                 = "trace";
+    const size_t level_string_array_total_bytes = G_klog_level_string_length * G_klog_number_levels;
+    char* const  b_level_strings                = alloc_cb(level_string_array_total_bytes);
+    const char   off_string[]                   = "off  ";
+    const char   fatal_string[]                 = "FATAL";
+    const char   error_string[]                 = "ERROR";
+    const char   warn_string[]                  = "WARN ";
+    const char   info_string[]                  = "info ";
+    const char   debug_string[]                 = "debug";
+    const char   trace_string[]                 = "trace";
     memcpy(&b_level_strings[KLOG_LEVEL_OFF * G_klog_level_string_length],   off_string,   strlen(off_string));
     memcpy(&b_level_strings[KLOG_LEVEL_FATAL * G_klog_level_string_length], fatal_string, strlen(fatal_string));
     memcpy(&b_level_strings[KLOG_LEVEL_ERROR * G_klog_level_string_length], error_string, strlen(error_string));
@@ -214,7 +214,7 @@ char* klog_initialize_level_strings_buffer(
     kdprintf("Created logger level strings array\n");
     kdprintf("  start: %p\n", (void*)b_level_strings);
     kdprintf("  end  : %p\n", (void*)(b_level_strings + level_string_array_total_bytes));
-    kdprintf("  size : %d\n", level_string_array_total_bytes);
+    kdprintf("  size : %zu\n", level_string_array_total_bytes);
 
     return b_level_strings;
 }
@@ -224,15 +224,15 @@ char* klog_initialize_colored_level_strings_buffer(
         size_t size
     )
 ) {
-    const uint32_t colored_level_string_array_total_bytes = G_klog_colored_level_string_length * G_klog_number_levels;
-    char* const    b_colored_level_strings                = alloc_cb(colored_level_string_array_total_bytes);
-    const char     off_string[]                           = "\x1b[37moff  \x1b[0m"; /* white  */
-    const char     fatal_string[]                         = "\x1b[41mFATAL\x1b[0m"; /* red BG */
-    const char     error_string[]                         = "\x1b[31mERROR\x1b[0m"; /* red    */
-    const char     warn_string[]                          = "\x1b[33mWARN \x1b[0m"; /* yellow */
-    const char     info_string[]                          = "\x1b[32minfo \x1b[0m"; /* green  */
-    const char     debug_string[]                         = "\x1b[36mdebug\x1b[0m"; /* cyan   */
-    const char     trace_string[]                         = "\x1b[37mtrace\x1b[0m"; /* white  */
+    const size_t colored_level_string_array_total_bytes = G_klog_colored_level_string_length * G_klog_number_levels;
+    char* const  b_colored_level_strings                = alloc_cb(colored_level_string_array_total_bytes);
+    const char   off_string[]                           = "\x1b[37moff  \x1b[0m"; /* white  */
+    const char   fatal_string[]                         = "\x1b[41mFATAL\x1b[0m"; /* red BG */
+    const char   error_string[]                         = "\x1b[31mERROR\x1b[0m"; /* red    */
+    const char   warn_string[]                          = "\x1b[33mWARN \x1b[0m"; /* yellow */
+    const char   info_string[]                          = "\x1b[32minfo \x1b[0m"; /* green  */
+    const char   debug_string[]                         = "\x1b[36mdebug\x1b[0m"; /* cyan   */
+    const char   trace_string[]                         = "\x1b[37mtrace\x1b[0m"; /* white  */
     memcpy(&b_colored_level_strings[KLOG_LEVEL_OFF * G_klog_colored_level_string_length],   off_string,   strlen(off_string));
     memcpy(&b_colored_level_strings[KLOG_LEVEL_FATAL * G_klog_colored_level_string_length], fatal_string, strlen(fatal_string));
     memcpy(&b_colored_level_strings[KLOG_LEVEL_ERROR * G_klog_colored_level_string_length], error_string, strlen(error_string));
@@ -244,7 +244,7 @@ char* klog_initialize_colored_level_strings_buffer(
     kdprintf("Created colored logger level strings array\n");
     kdprintf("  start: %p\n", (void*)b_colored_level_strings);
     kdprintf("  end  : %p\n", (void*)(b_colored_level_strings + colored_level_string_array_total_bytes));
-    kdprintf("  size : %d\n", colored_level_string_array_total_bytes);
+    kdprintf("  size : %zu\n", colored_level_string_array_total_bytes);
 
     return b_colored_level_strings;
 }

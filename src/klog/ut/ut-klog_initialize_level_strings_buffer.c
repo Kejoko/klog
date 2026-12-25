@@ -17,7 +17,7 @@ int validate(
     }
 
     const char* s_expected      = "off  FATALERRORWARN info debugtrace";
-    uint32_t    expected_length = strlen(s_expected);
+    size_t      expected_length = strlen(s_expected);
     int         strcmp_result   = strncmp(s_expected, b_level_strings, expected_length);
     if (!result && strcmp_result) {
         printf("Buffer's contents do not equal expected (strcmp = %d)\n", strcmp_result);
@@ -45,7 +45,7 @@ int validate_colors(
 
     const char* s_expected =
         "\x1b[37moff  \x1b[0m\x1b[41mFATAL\x1b[0m\x1b[31mERROR\x1b[0m\x1b[33mWARN \x1b[0m\x1b[32minfo \x1b[0m\x1b[36mdebug\x1b[0m\x1b[37mtrace\x1b[0m";
-    uint32_t expected_length = strlen(s_expected);
+    size_t   expected_length = strlen(s_expected);
     int      strcmp_result   = strncmp(s_expected, b_level_strings_colored, expected_length);
     if (!result && strcmp_result) {
         printf("Buffer's contents do not equal expected (strcmp = %d)\n", strcmp_result);
