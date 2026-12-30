@@ -17,7 +17,11 @@ function(setup_test_script_copy)
     endif ()
     message(STATUS "Creating test script copy")
     # Using configure_file automatically creates a new copy (upon running ninja or make) every single time the script is modified
-    configure_file(${PROJECT_SOURCE_DIR}/scripts/run_all_tests.sh ${CMAKE_BINARY_DIR}/run_all_tests.sh COPYONLY)
+    if (WIN32) 
+        configure_file(${PROJECT_SOURCE_DIR}/scripts/windows/run_all_tests.bat ${CMAKE_BINARY_DIR}/run_all_tests.bat COPYONLY)
+    else ()
+        configure_file(${PROJECT_SOURCE_DIR}/scripts/run_all_tests.sh ${CMAKE_BINARY_DIR}/run_all_tests.sh COPYONLY)
+    endif ()
     set_property(GLOBAL PROPERTY TEST_SCRIPT_COPY_ALREADY_SETUP TRUE)
 endfunction()
 

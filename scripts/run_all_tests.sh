@@ -10,10 +10,6 @@ FGRED=$(tput setaf 1)
 FGGREEN=$(tput setaf 2)
 FGYELLOW=$(tput setaf 3)
 FGMAGENTA=$(tput setaf 5)
-BGRED=$(tput setab 1)
-BGGREEN=$(tput setab 2)
-BGYELLOW=$(tput setab 3)
-BGMAGENTA=$(tput setab 5)
 NORMAL=$(tput sgr0) # Resets all attributes
 
 # -------------------------------------------------------------------------------------------------------------------- #
@@ -40,7 +36,7 @@ done
 P_EF="${FGRED}PASSED      (should fail)${NORMAL}"
 ME_EF="${FGYELLOW}MEMERR      (should fail)${NORMAL}"
 F_EF="${NORMAL}failed      (should fail)${NORMAL}"
-P_EP="${NORMAL} passed      (should pass)${NORMAL}"
+P_EP="${NORMAL}passed      (should pass)${NORMAL}"
 ME_EP="${FGYELLOW}MEMERR      (should pass)${NORMAL}"
 F_EP="${FGRED}FAILED      (should pass)${NORMAL}"
 SF_EP="${FGRED}SEGFLT      (should pass)${NORMAL}"
@@ -101,7 +97,7 @@ run_test_update_failed_commands () {
       fi
     fi
 
-    { $command_to_run; } > /dev/null 2>&1 # The curly braces basically allow us to silence any output fro core dumps
+    { $arg_command_to_run; } > /dev/null 2>&1 # The curly braces basically allow us to silence any output from core dumps
     local status=$?
 
     local did_expected=1
