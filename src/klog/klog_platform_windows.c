@@ -22,25 +22,43 @@ procid_t klog_platform_get_current_thread_id(
 void klog_platform_mutex_initialize(
     klog_platform_mutex_t* p_mutex
 ) {
-    (void)p_mutex;
+    *p_mutex = CreateMutex(
+        NULL,  /* Default security attributes */
+        false, /* Not owned upon initialization */
+        NULL   /* Unnamed */
+    );
+
+    if (*p_mutex == NULL) {
+        kdprintf("Failed to create mutex, with error: %d\n", GetLastError());
+        exit(KLOG_EXIT_CODE);
+    }
 }
 
 void klog_platform_mutex_deinitialize(
     klog_platform_mutex_t* p_mutex
 ) {
-    (void)p_mutex;
+    CloseHandle(*p_mutex);
 }
 
 void klog_platform_mutex_lock(
     klog_platform_mutex_t* p_mutex
 ) {
-    (void)p_mutex;
+    /* INFINITE means to never time out, wait forever */
+    DWORD wait_result = WaitForSingleObject(*p_mutex, INFINITE);
+
+    if (wait_result == WAIT_ABANDONED) {
+        kdprintf("Waiting for mutex failed with WAIT_ABANDONED\n");
+        exit(KLOG_EXIT_CODE);
+    }
 }
 
 void klog_platform_mutex_unlock(
     klog_platform_mutex_t* p_mutex
 ) {
-    (void)p_mutex;
+    if (!ReleaseMutex(*p_mutex)) {
+        kdprintf("Failed to release mutex, with error: %d\n", GetLastError());
+        exit(KLOG_EXIT_CODE);
+    }
 }
 
 void klog_platform_semaphore_initialize(

@@ -143,6 +143,8 @@ timepoint_t klog_platform_get_current_timepoint(
 
 #if defined(_WIN32)
 
+#include <Windows.h>
+
 /* Thread / Process ID ---------------------------------------------------------------------------------------------- */
 
 typedef uint32_t procid_t;
@@ -153,7 +155,7 @@ procid_t klog_platform_get_current_thread_id(
 
 /* Threading -------------------------------------------------------------------------------------------------------- */
 
-typedef uint32_t klog_platform_mutex_t;
+typedef HANDLE klog_platform_mutex_t;
 typedef uint32_t klog_platform_semaphore_t;
 typedef uint32_t klog_platform_thread_t;
 
