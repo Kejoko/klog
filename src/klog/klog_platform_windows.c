@@ -29,7 +29,7 @@ void klog_platform_mutex_initialize(
     );
 
     if (*p_mutex == NULL) {
-        kdprintf("Failed to create mutex, with error: %d\n", GetLastError());
+        kdprintf("Failed to create mutex - error: %d\n", GetLastError());
         exit(KLOG_EXIT_CODE);
     }
 }
@@ -47,7 +47,15 @@ void klog_platform_mutex_lock(
     DWORD wait_result = WaitForSingleObject(*p_mutex, INFINITE);
 
     if (wait_result == WAIT_ABANDONED) {
-        kdprintf("Waiting for mutex failed with WAIT_ABANDONED\n");
+        kdprintf("Waiting for mutex failed with result %d, WAIT_ABANDONED\n", wait_result);
+        exit(KLOG_EXIT_CODE);
+    }
+    if (wait_result == WAIT_TIMEOUT) {
+        kdprintf("Waiting for mutex failed with result %d, WAIT_TIMEOUT\n", wait_result);
+        exit(KLOG_EXIT_CODE);
+    }
+    if (wait_result == WAIT_FAILED) {
+        kdprintf("Waiting for mutex failed with result %d, WAIT_FAILED - error: %d\n", wait_result, GetLastError());
         exit(KLOG_EXIT_CODE);
     }
 }
@@ -56,35 +64,63 @@ void klog_platform_mutex_unlock(
     klog_platform_mutex_t* p_mutex
 ) {
     if (!ReleaseMutex(*p_mutex)) {
-        kdprintf("Failed to release mutex, with error: %d\n", GetLastError());
+        kdprintf("Failed to release mutex - error: %d\n", GetLastError());
         exit(KLOG_EXIT_CODE);
     }
 }
 
 void klog_platform_semaphore_initialize(
     klog_platform_semaphore_t* p_semaphore,
-    uint32_t                   count
+    const uint32_t             count_max,
+    const uint32_t             count_initial
 ) {
-    (void)p_semaphore;
-    (void)count;
+    *p_semaphore = CreateSemaphore(
+        NULL, /* Default security attributes */
+        count_initial,
+        count_max,
+        NULL /* Unnamed */
+    );
+
+    if (*p_semaphore == NULL) {
+        kdprintf("Failed to create semaphore with max count %u and initial count %u - error: %d\n", count_max, count_initial, GetLastError());
+        exit(KLOG_EXIT_CODE);
+    }
 }
 
 void klog_platform_semaphore_deinitialize(
     klog_platform_semaphore_t* p_semaphore
 ) {
-    (void)p_semaphore;
+    CloseHandle(*p_semaphore);
 }
 
 void klog_platform_semaphore_wait(
     klog_platform_semaphore_t* p_semaphore
 ) {
-    (void)p_semaphore;
+    /* INFINITE means to never time out, wait forever until the semaphore's count is greather than 0 */
+    DWORD wait_result = WaitForSingleObject(*p_semaphore, INFINITE);
+
+    if (wait_result == WAIT_ABANDONED) {
+        kdprintf("Waiting for semaphore failed with result %d, WAIT_ABANDONED\n", wait_result);
+        exit(KLOG_EXIT_CODE);
+    }
+    if (wait_result == WAIT_TIMEOUT) {
+        kdprintf("Waiting for semaphore failed with result %d, WAIT_TIMEOUT\n", wait_result);
+        exit(KLOG_EXIT_CODE);
+    }
+    if (wait_result == WAIT_FAILED) {
+        kdprintf("Waiting for semaphore failed with result %d, WAIT_FAILED - error: %d\n", wait_result, GetLastError());
+        exit(KLOG_EXIT_CODE);
+    }
 }
 
 void klog_platform_semaphore_signal(
     klog_platform_semaphore_t* p_semaphore
 ) {
-    (void)p_semaphore;
+    /* Increment semaphore count by 1, NULL parameter signifies that we don't care about previous count */
+    if (!ReleaseSemaphore(*p_semaphore, 1, NULL)) {
+        kdprintf("Failed to release semaphore - error: %d\n", GetLastError());
+        exit(KLOG_EXIT_CODE);
+    }
 }
 
 int klog_platform_semaphore_value_get(
@@ -115,7 +151,7 @@ void klog_platform_thread_join(
 }
 
 void klog_platform_sleep_usec(
-    uint32_t usec
+    const uint32_t usec
 ) {
     (void)usec;
 }

@@ -115,9 +115,12 @@ void klog_platform_mutex_unlock(
 
 void klog_platform_semaphore_initialize(
     klog_platform_semaphore_t* p_semaphore,
-    uint32_t                   count
+    const uint32_t             count_max,
+    const uint32_t             count_initial
 ) {
-    int32_t retval = sem_init(p_semaphore, 0, count);
+    (void)count_max;
+
+    int32_t retval = sem_init(p_semaphore, 0, count_initial);
     if (retval != 0) {
         kdprintf("Error in klog_platform_semaphore_initialize: sem_init returned %d - errno: %s\n", retval, strerror(errno));
         exit(KLOG_EXIT_CODE);

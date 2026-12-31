@@ -247,8 +247,8 @@ void klog_initialize(
 
     g_klog_state.p_semaphore_messages_empty = g_klog_config.alloc.alloc_cb(sizeof(klog_platform_semaphore_t));
     g_klog_state.p_semaphore_messages_full  = g_klog_config.alloc.alloc_cb(sizeof(klog_platform_semaphore_t));
-    klog_platform_semaphore_initialize(g_klog_state.p_semaphore_messages_empty, g_klog_state.message_element_count);
-    klog_platform_semaphore_initialize(g_klog_state.p_semaphore_messages_full,  0);
+    klog_platform_semaphore_initialize(g_klog_state.p_semaphore_messages_empty, g_klog_state.message_element_count, g_klog_state.message_element_count);
+    klog_platform_semaphore_initialize(g_klog_state.p_semaphore_messages_full, g_klog_state.message_element_count,  0);
 
     if (g_klog_config.async.backing_thread_count > 0) {
         g_klog_state.b_threads = g_klog_config.alloc.alloc_cb(sizeof(klog_platform_thread_t) * g_klog_config.async.backing_thread_count);

@@ -51,7 +51,8 @@ void klog_platform_mutex_unlock(
 /* @todo Allow for pshared parameter to denote inter-process sharing */
 void klog_platform_semaphore_initialize(
     klog_platform_semaphore_t* p_semaphore,
-    uint32_t                   count
+    uint32_t                   count_max,
+    uint32_t                   count_initial
 );
 void klog_platform_semaphore_deinitialize(
     klog_platform_semaphore_t* p_semaphore
@@ -155,8 +156,9 @@ procid_t klog_platform_get_current_thread_id(
 
 /* Threading -------------------------------------------------------------------------------------------------------- */
 
+/* @todo Make these HANDLEs hidden behind opaque struct declarations */
 typedef HANDLE klog_platform_mutex_t;
-typedef uint32_t klog_platform_semaphore_t;
+typedef HANDLE klog_platform_semaphore_t;
 typedef uint32_t klog_platform_thread_t;
 
 /* @todo Allow for mutex attributes */
@@ -176,7 +178,8 @@ void klog_platform_mutex_unlock(
 /* @todo Allow for pshared parameter to denote inter-process sharing */
 void klog_platform_semaphore_initialize(
     klog_platform_semaphore_t* p_semaphore,
-    uint32_t                   count
+    uint32_t                   count_max,
+    uint32_t                   count_initial
 );
 void klog_platform_semaphore_deinitialize(
     klog_platform_semaphore_t* p_semaphore
