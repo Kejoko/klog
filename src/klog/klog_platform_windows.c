@@ -11,6 +11,8 @@
 
 # include "klog/klog.h"
 
+# include "./klog_debug_util.h"
+
 procid_t klog_platform_get_current_thread_id(
     void
 ) {
@@ -71,6 +73,7 @@ int klog_platform_semaphore_value_get(
     klog_platform_semaphore_t* p_semaphore
 ) {
     (void)p_semaphore;
+    return 0;
 }
 
 void klog_platform_thread_create(
@@ -104,7 +107,14 @@ const char* klog_platform_get_basename(
 ) {
     /* @todo Check for normal '/' character??? */
     const char* last_separator = strrchr(s_filepath, '\\');
+
+    /* If we haven't found the separator, then we use the full input */
+    if (!last_separator) {
+        return s_filepath;
+    }
+
     const char* filename       = last_separator + 1; /* The next character after the separator */
+    
     return filename;
 }
 
