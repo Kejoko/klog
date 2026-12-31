@@ -50,7 +50,11 @@ int log_levels_tempfile(
 ) {
     const uint32_t     logger_count_max = 100;
     const uint32_t     max_name_length  = 3;
+#ifdef _WIN32
+    const KlogFileInfo file_info        = { KLOG_LEVEL_TRACE, "C:\\Windows\\Temp\\ut-klog_logger_level_set" };
+#else
     const KlogFileInfo file_info        = { KLOG_LEVEL_TRACE, "/tmp/ut-klog_logger_level_set" };   /* @todo kjk 2026/02/11 portable tempfile path for windows and mac */
+#endif
     printf("Initializing klog\n");
     klog_initialize(logger_count_max, (KlogFormatInfo) { max_name_length, 10, 0, false, false }, NULL, NULL, &file_info, NULL);
     printf("Initializing klog - done\n");
