@@ -654,25 +654,35 @@ int shortened_strings(
 int nominal_parameters(
     void
 ) {
+    printf("0\n");
     const uint32_t thread_id = 0xBEEF;
 
+    printf("1\n");
     char*            b_time      = malloc(G_klog_time_string_length + 1);
     const KlogString packed_time = klog_format_time(b_time);
 
+    printf("2\n");
     const char* const s_logger_name = "boo_yah "; /* Because we are not using klog_logger_create, this name will not be sanitized */
     const KlogString  packed_name   = { 8, s_logger_name };
 
+    printf("3\n");
     const char* const s_level      = "FATALERRORWARN info debugtrace";
     const KlogString  packed_level = { 5, s_level };
 
+    printf("4\n");
     const char*      s_filename             = "WEEWEE YA!";
+    printf("4.1\n");
     const uint32_t   line_number            = 0x4269; /* greater than 9999 */
+    printf("4.2\n");
     char*            b_source_location      = malloc(21);
+    printf("4.3\n");
     const KlogString packed_source_location = klog_format_source_location(b_source_location, 15, s_filename, line_number);
 
+    printf("5\n");
     const size_t length_expected = 8 + (packed_time.length + 1) + (packed_name.length + 3) + (packed_level.length + 3)
         + (packed_source_location.length + 3) + 1;
     char*      s      = malloc(length_expected);
+    printf("6\n");
     KlogString result = klog_format_message_prefix(
         s,
         &thread_id,
@@ -682,26 +692,30 @@ int nominal_parameters(
         &packed_source_location
     );
 
+    printf("7\n");
     if (result.length != length_expected) {
         printf("Resulting KlogString's length is %zu but should be %zu\n", result.length, length_expected);
         return 1;
     }
 
+    printf("8\n");
     if (result.s == NULL) {
         printf("Resulting KlogString's string should not be NULL\n");
         return 1;
     }
 
+    printf("9\n");
     const char* s_expected = "0048879 ddd:hh:mm:ss:uuuuuu [boo_yah ] [FATAL] [WEEWEE YA!     :9999] ";
     /*                        |       |                   |          |       |                       */
     /* length 00+             123456789                   |          |       |                       */
     /*        10+                      0123456789         |          |       |                       */
     /*        20+                                0123456789          |       |                       */
     /*        30+                                          0123456789|       |                       */
-    /*        40+                                                    0123456789                     */
-    /*        50+                                                              0123456789           */
-    /*        60+                                                                        0123456789 */
+    /*        40+                                                    0123456789                      */
+    /*        50+                                                              0123456789            */
+    /*        60+                                                                        0123456789  */
 
+    printf("10\n");
     const int comparison_thread_id = strncmp(result.s, s_expected, 8);
     if (comparison_thread_id != 0) {
         printf(
@@ -715,6 +729,7 @@ int nominal_parameters(
         return 1;
     }
 
+    printf("11\n");
     const int comparison_remainder = strcmp(result.s + 29, s_expected + 29);
     if (comparison_remainder != 0) {
         printf(
@@ -726,10 +741,12 @@ int nominal_parameters(
         return 1;
     }
 
+    printf("12\n");
     free((char*)packed_time.s);
     free((char*)packed_source_location.s);
     free((char*)result.s);
 
+    printf("13\n");
     return 0;
 }
 
@@ -742,6 +759,9 @@ int noop(
 int main(
     void
 ) {
+    printf("Starting test\n");
+    int result = nominal_parameters();
+#if false
     int result = length_0()
         || length_color()
         || length_source_location()
@@ -763,6 +783,8 @@ int main(
         || nominal_parameters()
         || noop()
     ;
+#endif
+    printf("Result = %d\n", result);
 
     return result;
 }

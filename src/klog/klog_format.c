@@ -293,14 +293,25 @@ KlogString klog_format_source_location(
         exit(KLOG_EXIT_CODE);
     }
 
+    kdprintf("Formatting source location with\n");
+    kdprintf("  s_source_location: %p\n", s_source_location);
+    kdprintf("  filename_size_max: %zu\n", filename_size_max);
+    kdprintf("  s_filepath       : %p = \"%s\"\n", (void*)s_filepath, s_filepath);
+    kdprintf("  line_number      : %u\n", line_number);
+
     /* filename, +1 for colon, +4 for line_number */
     const size_t size_total = filename_size_max + 1 + 4;
+    kdprintf("Total filename size in bytes: %zu\n", size_total);
 
     /* / * Initialize with spaces, so the filename is padded correctly * / */
+    kdprintf("Setting final character, at index %d, to space\n", size_total);
     memset(s_source_location, ' ', size_total);
 
+    kdprintf("Getting basename from filepath \"%s\"\n", s_filepath);
     const char* const s_filename             = klog_platform_get_basename(s_filepath);
+    kdprintf("Basename from filepath is \"%s\"\n", s_filename);
     const size_t      filename_size_original = strlen(s_filename);
+    kdprintf("File basename size is %zu bytes\n", filename_size_original);
 
     const size_t filename_size_copy = filename_size_max < filename_size_original ? filename_size_max : filename_size_original;
     memcpy(s_source_location, s_filename, filename_size_copy);
