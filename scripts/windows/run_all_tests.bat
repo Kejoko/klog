@@ -75,7 +75,6 @@ set "expected_failure_list_file=tests_expected_failure_list.txt"
 for /f "usebackq delims=" %%A in ("%expected_failure_list_file%") do (
     set "expected_failure_list=!expected_failure_list! %%A"
 )
-REM echo Expected failures: %expected_failure_list%
 
 REM Get list of all tests which should ignore memory failures
 set "ignore_memory_list="
@@ -83,7 +82,6 @@ set "ignore_memory_list_file=tests_ignore_memory_list.txt"
 for /f "usebackq delims=" %%A in ("%ignore_memory_list_file%") do (
     set "ignore_memory_list=!ignore_memory_list! %%A"
 )
-REM echo Expected failures: %ignore_memory_list%
 
 REM ------------------------------------------------------------------------------------------------------------------ #
 REM Determine which tests to run, and run them all, making note of which ones failed and in what fashion               #
@@ -175,15 +173,13 @@ set "result=%ERRORLEVEL%"
 
 REM Determine if the test is expected to fail
 set "expected_failure=0"
-set "padded_expected_failure_list=%expected_failure_list%"
-if "!padded_expected_failure_list: %arg_test_name%"=="!padded_expected_failure_list!" (
+if not "!expected_failure_list:%arg_test_name%=!"=="!expected_failure_list!" (
     set "expected_failure=1"
 )
 
 REM Determine if the test is expected to have memory issues
 set "ignore_memory=0"
-set "padded_ignore_memory_list=%ignore_memory_list%"
-if "!padded_ignore_memory_list: %arg_test_name%"=="!padded_ignore_memory_list!" (
+if not "!ignore_memory_list:%arg_test_name%=!"=="!ignore_memory_list!" (
     set "ignore_memory=1"
 )
 
