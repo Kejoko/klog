@@ -152,10 +152,13 @@ set "arg_test_command=%~1"
 set "arg_command_to_run=%~2"
 set "arg_is_valgrind=%~3"
 
+REM We make a space padded duplicate of arg_test_name for checking if the arg_test_name is in the space delimited
+REM lists for failure and memory expectations
 set "arg_test_name="
 for %%F in (%arg_test_command%) do (
     set "arg_test_name=%%~nF"
 )
+set "arg_test_name_padded= %arg_test_name% "
 
 REM @todo Utilize some windows alternative to valgrind
 if "%arg_is_valgrind%"=="1" (
@@ -173,13 +176,15 @@ set "result=%ERRORLEVEL%"
 
 REM Determine if the test is expected to fail
 set "expected_failure=0"
-if not "!expected_failure_list:%arg_test_name%=!"=="!expected_failure_list!" (
+set "expected_failure_list_padded= %expected_failure_list% "
+if not "!expected_failure_list_padded:%arg_test_name_padded%=!"=="!expected_failure_list_padded!" (
     set "expected_failure=1"
 )
 
 REM Determine if the test is expected to have memory issues
 set "ignore_memory=0"
-if not "!ignore_memory_list:%arg_test_name%=!"=="!ignore_memory_list!" (
+set "ignore_memory_list_padded= %ignore_memory_list% "
+if not "!ignore_memory_list_padded:%arg_test_name_padded%=!"=="!ignore_memory_list_padded!" (
     set "ignore_memory=1"
 )
 
