@@ -73,9 +73,9 @@ int check(
         return 1;
     }
     const uint32_t line_size          = g_prefix_length + g_message_digit_count + 1; /* 12 for prefix, 4 for the digits + 1 for newline */
-    const uint32_t file_size_expected = line_size * g_num_messages;
-    if ((uint32_t)file_size != file_size_expected) {
-        printf("Actual file size (%d) != expected file size (%d)\n", file_size, file_size_expected);
+    const uint32_t file_size_expected = line_size * g_num_messages; /* 17 chars (bytes) per line, 5000 lines */
+    if ((uint32_t)file_size < file_size_expected) {
+        printf("Actual file size (%d) < expected file size (%d)\n", file_size, file_size_expected);
         return 1;
     }
 

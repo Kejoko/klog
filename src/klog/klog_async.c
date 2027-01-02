@@ -50,14 +50,15 @@ bool klog_async_consume(
     if (consumed_everything || g_klog_config.async.discard_unconsumed) {
         /* We have logged everything we should have - up to this point. Should we stop?? */
         if (should_deinit) {
-            /* We should stop */
+            /* We should stop, so allow the next consumer thread in, and unlock the shared zone for everybody else */
             klog_platform_mutex_unlock(g_klog_state.p_mutex_shared);
+            klog_platform_semaphore_signal(g_klog_state.p_semaphore_messages_empty);
             return true;
         }
     }
     if (g_klog_state.message_unconsumed_count < 1) {
         kdprintf("klog_async_consume consumed too many messages\n");
-        exit(1);
+        exit(KLOG_EXIT_CODE);
     }
     g_klog_state.message_consumed_total_count++;
     g_klog_state.message_unconsumed_count = g_klog_state.message_unconsumed_count - 1;
@@ -114,6 +115,7 @@ bool klog_async_consume(
         );
         klog_platform_mutex_unlock(g_klog_state.p_mutex_prefixes_console);
 
+        kdprintf("Signalling empty semaphore from async function\n");
         klog_platform_semaphore_signal(g_klog_state.p_semaphore_messages_empty);
     }
 

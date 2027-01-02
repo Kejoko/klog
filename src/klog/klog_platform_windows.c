@@ -85,11 +85,14 @@ void klog_platform_semaphore_initialize(
         kdprintf("Failed to create semaphore with max count %u and initial count %u - error: %d\n", count_max, count_initial, GetLastError());
         exit(KLOG_EXIT_CODE);
     }
+
+    kdprintf("Initialized semaphore 0x%p with max count %u and initial count %u\n", *p_semaphore, count_max, count_initial);
 }
 
 void klog_platform_semaphore_deinitialize(
     klog_platform_semaphore_t* p_semaphore
 ) {
+    kdprintf("Deinitializing semaphore 0x%p\n", *p_semaphore);
     CloseHandle(*p_semaphore);
 }
 
@@ -97,18 +100,19 @@ void klog_platform_semaphore_wait(
     klog_platform_semaphore_t* p_semaphore
 ) {
     /* INFINITE means to never time out, wait forever until the semaphore's count is greather than 0 */
+    kdprintf("Waiting for semaphore 0x%p\n", *p_semaphore);
     DWORD wait_result = WaitForSingleObject(*p_semaphore, INFINITE);
 
     if (wait_result == WAIT_ABANDONED) {
-        kdprintf("Waiting for semaphore failed with result %d, WAIT_ABANDONED\n", wait_result);
+        kdprintf("Waiting for semaphore 0x%p failed with result %d, WAIT_ABANDONED\n", *p_semaphore, wait_result);
         exit(KLOG_EXIT_CODE);
     }
     if (wait_result == WAIT_TIMEOUT) {
-        kdprintf("Waiting for semaphore failed with result %d, WAIT_TIMEOUT\n", wait_result);
+        kdprintf("Waiting for semaphore 0x%p failed with result %d, WAIT_TIMEOUT\n", *p_semaphore, wait_result);
         exit(KLOG_EXIT_CODE);
     }
     if (wait_result == WAIT_FAILED) {
-        kdprintf("Waiting for semaphore failed with result %d, WAIT_FAILED - error: %d\n", wait_result, GetLastError());
+        kdprintf("Waiting for semaphore 0x%p failed with result %d, WAIT_FAILED - error: %d\n", *p_semaphore, wait_result, GetLastError());
         exit(KLOG_EXIT_CODE);
     }
 }
@@ -117,8 +121,9 @@ void klog_platform_semaphore_signal(
     klog_platform_semaphore_t* p_semaphore
 ) {
     /* Increment semaphore count by 1, NULL parameter signifies that we don't care about previous count */
+    kdprintf("Releasing semaphore 0x%p\n", *p_semaphore);
     if (!ReleaseSemaphore(*p_semaphore, 1, NULL)) {
-        kdprintf("Failed to release semaphore - error: %d\n", GetLastError());
+        kdprintf("Failed to release semaphore 0x%p - error: %d\n", *p_semaphore, GetLastError());
         exit(KLOG_EXIT_CODE);
     }
 }
@@ -137,23 +142,52 @@ void klog_platform_thread_create(
     ),
     void*                   p_arg
 ) {
-    (void)p_thread;
-    (void)thread_body;
-    (void)p_arg;
+    *p_thread = CreateThread(
+        NULL, /* Default security attributes */
+        0, /* Default stack size */
+        thread_body,
+        p_arg,
+        0, /* Run immediately after thread is created */
+        NULL /* No thread identifier */
+    );
+
+    if (*p_thread == NULL) {
+        kdprintf("Failed to create thread - error: %d\n", GetLastError());
+        exit(KLOG_EXIT_CODE);
+    }
 }
 
 void klog_platform_thread_join(
     klog_platform_thread_t* p_thread,
     void**                  p_ret
 ) {
-    (void)p_thread;
     (void)p_ret;
+    WaitForSingleObject(*p_thread, INFINITE);
+    CloseHandle(*p_thread);
 }
 
 void klog_platform_sleep_usec(
     const uint32_t usec
 ) {
-    (void)usec;
+    HANDLE timer = CreateWaitableTimerExW(
+        NULL,
+        NULL,
+        CREATE_WAITABLE_TIMER_HIGH_RESOLUTION,
+        TIMER_ALL_ACCESS
+    );
+
+    if (timer == NULL) {
+        kdprintf("Failed to create waitable timer - error: %d\n", GetLastError());
+        exit(KLOG_EXIT_CODE);
+    }
+
+    /* Negative QuadPart indicates relative time in 100-nanosecond intervals */
+    LARGE_INTEGER due_time;
+    due_time.QuadPart = -((int64_t)usec * 10);
+
+    SetWaitableTimer(timer, &due_time, 0, NULL, NULL, FALSE);
+    WaitForSingleObject(timer, INFINITE);
+    CloseHandle(timer);
 }
 
 const char* klog_platform_get_basename(

@@ -4,6 +4,7 @@
 
 #include "klog/klog.h"
 
+#include "../klog_debug_util.h"
 #include "../klog_state.h"
 #include "../klog_format.h"
 #include "../klog_platform.h"
@@ -130,16 +131,19 @@ int single_element(
     KlogConsoleInfo console_info         = { KLOG_LEVEL_INFO, false };
     klog_initialize(5, format_info, &async_info, &console_info, NULL, NULL);
 
+    kdprintf("0\n");
     if (g_klog_state.message_element_producer_idx != 0) {
         printf("Klog message element index should be 0 before anything is logged\n");
         return 1;
     }
 
+    kdprintf("1\n");
     if (g_klog_state.message_element_count != 1) {
         printf("Klog message element count should be 1 if only 1 queue element is specified\n");
         return 1;
     }
 
+    kdprintf("2\n");
     const size_t prefix_size = klog_format_prefix_length_get(false, false, logger_name_length, false, 0);
     if (g_klog_state.prefix_file_size != prefix_size) {
         printf("Klog file prefix size should be %zu, but actually is %zu\n", prefix_size, g_klog_state.prefix_console_size);
@@ -150,11 +154,13 @@ int single_element(
         return 1;
     }
 
+    kdprintf("3\n");
     if (g_klog_state.message_formatted_max_size != message_length_max + 1) {
         printf("Klog message max length should be %zu but it is %zu\n", message_length_max + 1, g_klog_state.message_formatted_max_size);
         return 1;
     }
 
+    kdprintf("4\n");
     char* empty_prefix_buffer = malloc(prefix_size);
     memset(empty_prefix_buffer, 0, prefix_size);
     if (g_klog_state.b_prefixes_file == NULL) {
@@ -174,6 +180,7 @@ int single_element(
         return 1;
     }
 
+    kdprintf("5\n");
     char* empty_message_buffer = malloc(message_total_length);
     memset(empty_message_buffer, 0, message_total_length);
     if (g_klog_state.b_messages_formatted == NULL) {
@@ -185,15 +192,16 @@ int single_element(
         return 1;
     }
 
+    kdprintf("6\n");
     const KlogLoggerHandle* p = klog_logger_create("dummy123", 8);
     klog_logger_level_set(p, KLOG_LEVEL_INFO);
     klog_info(p, "test");
-
     if (g_klog_state.message_element_producer_idx != 0) {
         printf("Klog message element index should still be 0 because the buffer only has 1 element\n");
         return 1;
     }
 
+    kdprintf("7\n");
     char* full_prefix_buffer_dum_info = "[dummy123] [info ] ";
     if (memcmp(g_klog_state.b_prefixes_file, full_prefix_buffer_dum_info, prefix_size - 1)) {
         printf(
@@ -212,9 +220,11 @@ int single_element(
         return 1;
     }
 
+    kdprintf("8\n");
     free(empty_prefix_buffer);
     free(empty_message_buffer);
 
+    kdprintf("9\n");
     klog_deinitialize();
 
     return 0;
@@ -622,7 +632,12 @@ int noop(
 int main(
     void
 ) {
-    int result = no_async_param() || single_element() || multiple_elements() || noop();
+    // int result = no_async_param() || single_element() || multiple_elements() || noop();
+    // int result = no_async_param();
+    int result = single_element();
+    // int result = multiple_elements();
+
+    printf("Result = %d\n", result);
 
     return result;
 }

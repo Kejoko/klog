@@ -51,6 +51,7 @@ void klog_initialize(
 
     g_klog_config.format = klog_format_info;
     if (p_klog_async_info) {
+        kdprintf("Using user provided async info\n");
         g_klog_config.async = *p_klog_async_info;
     }
     if (p_klog_console_info) {
@@ -65,6 +66,7 @@ void klog_initialize(
         g_klog_config.alloc.alloc_cb = &malloc;
         g_klog_config.alloc.free_cb  = &free;
     }
+    kdprintf("Using %d backing threads\n", g_klog_config.async.backing_thread_count);
 
     g_klog_state.number_loggers_max = logger_count_max;
 
@@ -137,6 +139,7 @@ void klog_initialize(
     } else {
         g_klog_state.message_element_count = 1;
     }
+    kdprintf("Using %d log message elements\n", g_klog_state.message_element_count);
     g_klog_state.b_prefixes_file = klog_initialize_buffer(
         g_klog_state.message_element_count,
         g_klog_state.prefix_file_size,
@@ -248,7 +251,7 @@ void klog_initialize(
     g_klog_state.p_semaphore_messages_empty = g_klog_config.alloc.alloc_cb(sizeof(klog_platform_semaphore_t));
     g_klog_state.p_semaphore_messages_full  = g_klog_config.alloc.alloc_cb(sizeof(klog_platform_semaphore_t));
     klog_platform_semaphore_initialize(g_klog_state.p_semaphore_messages_empty, g_klog_state.message_element_count, g_klog_state.message_element_count);
-    klog_platform_semaphore_initialize(g_klog_state.p_semaphore_messages_full, g_klog_state.message_element_count,  0);
+    klog_platform_semaphore_initialize(g_klog_state.p_semaphore_messages_full, g_klog_state.message_element_count, 0);
 
     if (g_klog_config.async.backing_thread_count > 0) {
         g_klog_state.b_threads = g_klog_config.alloc.alloc_cb(sizeof(klog_platform_thread_t) * g_klog_config.async.backing_thread_count);
@@ -271,12 +274,14 @@ void klog_deinitialize(
     }
 
     g_klog_state.is_initialized = false;
+    klog_platform_mutex_unlock(g_klog_state.p_mutex_deinitialize);
 
     /* Ensure each of the consumers goes through the semaphore wait, into the check */
+    kdprintf("Deinitialization signalling full message semaphore %d times\n", g_klog_config.async.backing_thread_count);
     for (uint32_t idx_consumer = 0; idx_consumer < g_klog_config.async.backing_thread_count; ++idx_consumer) {
+        klog_platform_semaphore_wait(g_klog_state.p_semaphore_messages_empty);
         klog_platform_semaphore_signal(g_klog_state.p_semaphore_messages_full);
     }
-    klog_platform_mutex_unlock(g_klog_state.p_mutex_deinitialize);
 
     if (g_klog_state.b_threads) {
         for (uint32_t idx_thread = 0; idx_thread < g_klog_config.async.backing_thread_count; ++idx_thread) {
@@ -548,7 +553,7 @@ void klog_log(
             g_klog_state.message_unconsumed_count,
             g_klog_state.message_element_count
         );
-        exit(1);
+        exit(KLOG_EXIT_CODE);
     }
     klog_platform_mutex_unlock(g_klog_state.p_mutex_shared);
 
@@ -660,6 +665,7 @@ void klog_log(
     );
     klog_platform_mutex_unlock(g_klog_state.p_mutex_prefixes_console);
 
+    kdprintf("Signalling full semaphore from klog function\n");
     klog_platform_semaphore_signal(g_klog_state.p_semaphore_messages_full);
 
     (void)packed_prefix_file;

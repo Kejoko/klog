@@ -159,7 +159,7 @@ procid_t klog_platform_get_current_thread_id(
 /* @todo Make these HANDLEs hidden behind opaque struct declarations */
 typedef HANDLE klog_platform_mutex_t;
 typedef HANDLE klog_platform_semaphore_t;
-typedef uint32_t klog_platform_thread_t;
+typedef HANDLE klog_platform_thread_t;
 
 /* @todo Allow for mutex attributes */
 void klog_platform_mutex_initialize(
